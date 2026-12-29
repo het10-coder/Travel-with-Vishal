@@ -62,7 +62,31 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
   const [mobile, setMobile] = useState('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
+  const [now, setNow] = useState<Date>(() => new Date());
   const formControls = useAnimationControls();
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const liveDateTime = useMemo(() => {
+    const datePart = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      weekday: 'short',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }).format(now);
+    const timePart = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    }).format(now);
+    return `${datePart} • ${timePart.toUpperCase()}`;
+  }, [now]);
 
   useEffect(() => {
     if (!preset) return;
@@ -239,12 +263,12 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
               </div>
             </motion.div>
 
-            {/* Live Corridor Tag */}
+            {/* Live Corridor Tag (Desktop left column) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.62, delay: 0.46, ease: EASE_PREMIUM }}
-              className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md"
+              className="mt-5 hidden items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md lg:inline-flex"
             >
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]" />
               Silvassa • Vapi • Mumbai • Surat
@@ -259,6 +283,21 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
             transition={{ duration: 0.72, delay: 0.2, ease: EASE_PREMIUM }}
             className="lg:col-span-7"
           >
+            {/* Aligned Top Row: Corridor (tablet/mobile) + Live Day, Date & Time (top right) */}
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md lg:hidden">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]" />
+                Silvassa • Vapi • Mumbai • Surat
+              </div>
+              <div
+                aria-live="polite"
+                className="inline-flex items-center gap-2 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.06em] text-[#e2c896] shadow-md backdrop-blur-md tabular-nums"
+              >
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#d95d39]" />
+                <span className="whitespace-nowrap">{liveDateTime}</span>
+              </div>
+            </div>
+
             <motion.form
               onSubmit={handleSubmit}
               noValidate

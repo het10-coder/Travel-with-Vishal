@@ -259,7 +259,7 @@
                 <a href="tel:+919924290217" class="whitespace-nowrap font-mono font-extrabold text-[#0c211c] hover:text-[#d95d39]">+91 99242 90217</a>
               </div>
             </div>
-            <div class="mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md">
+            <div class="mt-5 hidden items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md lg:inline-flex">
               <span class="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]"></span>
               Silvassa • Vapi • Mumbai • Surat
             </div>
@@ -267,6 +267,17 @@
 
           <!-- Forest Racing-Green Boarding-Pass Reserve Your Ride Ticket -->
           <div id="reserve" class="lg:col-span-7">
+            <!-- Aligned Top Row: Corridor (tablet/mobile) + Live Day, Date & Time (top right) -->
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
+              <div class="inline-flex items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md lg:hidden">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]"></span>
+                Silvassa • Vapi • Mumbai • Surat
+              </div>
+              <div aria-live="polite" class="inline-flex items-center gap-2 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.06em] text-[#e2c896] shadow-md backdrop-blur-md tabular-nums">
+                <svg class="h-3.5 w-3.5 shrink-0 text-[#d95d39]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="live-ist-clock" class="whitespace-nowrap">Loading time…</span>
+              </div>
+            </div>
             <form id="booking-form" novalidate class="forest-ticket relative overflow-hidden rounded-[2rem] p-5 text-[#f4f1ea] sm:p-7">
               <div class="mb-5 flex flex-col gap-3 border-b border-dashed border-[#e2c896]/30 pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="min-w-0">
@@ -879,6 +890,16 @@
     ];
 
     document.getElementById('year').textContent = new Date().getFullYear();
+    function updateLiveClock() {
+      const el = document.getElementById('live-ist-clock');
+      if (!el) return;
+      const now = new Date();
+      const datePart = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }).format(now);
+      const timePart = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now).toUpperCase();
+      el.textContent = `${datePart} • ${timePart}`;
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
     window.addEventListener('load', () => {
       setTimeout(() => { const p = document.getElementById('preloader'); p.style.transform = 'translateY(-100%)'; document.body.classList.add('hero-ready'); setTimeout(() => p.remove(), 700); }, 850);
     });
