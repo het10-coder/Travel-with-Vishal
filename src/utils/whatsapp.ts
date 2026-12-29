@@ -10,11 +10,10 @@ export interface BookingPayload {
   tripType: TripType;
   passengers: number;
   vehicleName: string;
-  vehicleRateLabel: string;
+  vehicleSeatLabel: string;
   customerName: string;
   mobile: string;
   notes: string;
-  fixedFareHint?: string;
 }
 
 export function buildBookingMessage(data: BookingPayload): string {
@@ -28,18 +27,11 @@ export function buildBookingMessage(data: BookingPayload): string {
     `Travel Date: ${data.date}`,
     `Pickup Time: ${data.time}`,
     `Passengers: ${data.passengers}`,
-    `Vehicle: ${data.vehicleName} (${data.vehicleRateLabel})`,
-  ];
-
-  if (data.fixedFareHint) {
-    lines.push(`Reference Fare: ${data.fixedFareHint}`);
-  }
-
-  lines.push(
+    `Vehicle: ${data.vehicleName} (${data.vehicleSeatLabel})`,
     '',
     `Name: ${data.customerName}`,
-    `Mobile: ${data.mobile}`
-  );
+    `Mobile: ${data.mobile}`,
+  ];
 
   if (data.notes.trim()) {
     lines.push(`Additional Requirements: ${data.notes.trim()}`);

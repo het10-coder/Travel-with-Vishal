@@ -78,7 +78,7 @@ export const AirportTransfers: React.FC<{
                         onBookAirport(f.vehicleIds[0], {
                           pickup: r.origin,
                           destination: r.destination,
-                          notes: `Fixed fare: ${r.origin} ↔ ${r.destination} (${f.vehicleLabel} – ${formatINR(f.price)} same rate both ways)`,
+                          notes: `Airport Transfer: ${r.origin} ↔ ${r.destination} (${f.vehicleLabel})`,
                         })
                       }
                       className="inline-flex items-center gap-1 rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-[#b84423]"

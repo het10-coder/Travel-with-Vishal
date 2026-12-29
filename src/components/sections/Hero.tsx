@@ -15,10 +15,8 @@ import {
   Users,
 } from 'lucide-react';
 import {
-  AIRPORT_FARE_ROUTES,
   FLEET_VEHICLES,
   SITE_CONFIG,
-  formatINR,
 } from '../../config/siteConfig';
 import { TripType, buildBookingMessage, getWhatsAppUrl } from '../../utils/whatsapp';
 import { submitBookingEnquiry } from '../../lib/supabase';
@@ -86,20 +84,6 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
     [vehicleId]
   );
 
-  const airportMatch = useMemo(() => {
-    const combo = `${pickup} ${destination}`.toLowerCase();
-    const hasHub = combo.includes('silvassa') || combo.includes('vapi');
-    if (!hasHub || !selectedVehicle.airportFareGroup || tripType !== 'One-way') return null;
-    const isMumbai = combo.includes('mumbai');
-    const isSurat = combo.includes('surat');
-    if (!isMumbai && !isSurat) return null;
-    const route = AIRPORT_FARE_ROUTES.find((r) =>
-      isMumbai ? r.id === 'mumbai-airport' : r.id === 'surat-airport'
-    );
-    const fareRow = route?.fares.find((f) => f.vehicleIds.includes(selectedVehicle.id));
-    return route && fareRow ? { title: route.title, price: fareRow.price } : null;
-  }, [pickup, destination, selectedVehicle, tripType]);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const next: FormErrors = {};
@@ -124,13 +108,10 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
       tripType,
       passengers,
       vehicleName: selectedVehicle.name,
-      vehicleRateLabel: `${selectedVehicle.seatingLabel} • ₹${selectedVehicle.ratePerKm}/km`,
+      vehicleSeatLabel: selectedVehicle.seatingLabel,
       customerName: customerName.trim(),
       mobile: mobile.trim(),
       notes,
-      fixedFareHint: airportMatch
-        ? `${formatINR(airportMatch.price)} one-way (${airportMatch.title}; pickup parking extra, drop includes toll & driver)`
-        : undefined,
     });
     const url = getWhatsAppUrl(msg);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
@@ -149,9 +130,6 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
       customer_name: customerName.trim(),
       customer_mobile: mobile.trim(),
       notes: notes.trim() || undefined,
-      fixed_fare_hint: airportMatch
-        ? `${formatINR(airportMatch.price)} one-way (${airportMatch.title})`
-        : undefined,
       source: 'react-website',
     });
   };
@@ -434,7 +412,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
                     >
                       {FLEET_VEHICLES.map((v) => (
                         <option key={v.id} value={v.id} className="bg-[#0d251f] text-[#fffdf9]">
-                          {v.name} — ₹{v.ratePerKm}/km ({v.seating}S)
+                          {v.name} ({v.seating} Seater AC)
                         </option>
                       ))}
                     </select>
@@ -529,21 +507,6 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
                 </div>
               </div>
 
-              {airportMatch && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e2c896]/45 bg-[#e2c896]/15 px-3.5 py-2 text-xs text-[#fffdf9]"
-                >
-                  <span>
-                    <strong className="text-[#e2c896]">Fixed Airport Fare:</strong> {airportMatch.title}
-                  </span>
-                  <span className="font-mono text-base font-bold text-[#e2c896]">
-                    {formatINR(airportMatch.price)}
-                  </span>
-                </motion.div>
-              )}
-
               {/* Boarding-pass tear divider */}
               <div className="relative my-5 flex items-center" aria-hidden="true">
                 <span className="-ml-8 h-5 w-5 rounded-full bg-[#0d251f]/65 ring-1 ring-[#e2c896]/25" />
@@ -563,7 +526,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
                   <div className="leading-tight">
                     <p className="text-xs font-bold text-[#fffdf9]">{selectedVehicle.name}</p>
                     <p className="font-mono text-[11px] text-[#e2c896]">
-                      ₹{selectedVehicle.ratePerKm}/km • {selectedVehicle.seatingLabel}
+                      {selectedVehicle.seatingLabel}
                     </p>
                   </div>
                 </div>

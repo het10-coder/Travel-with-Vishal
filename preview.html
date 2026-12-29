@@ -320,10 +320,7 @@
                 </div>
               </div>
 
-              <div id="sum-fixed-box" class="mt-3.5 hidden items-center justify-between gap-2 rounded-xl border border-[#e2c896]/45 bg-[#e2c896]/15 px-3.5 py-2 text-xs">
-                <span id="sum-fixed-note"></span>
-                <span id="sum-fixed-price" class="font-mono text-base font-bold text-[#e2c896]"></span>
-              </div>
+              <div id="sum-fixed-box" class="hidden"></div>
 
               <!-- Ticket tear notches -->
               <div class="relative my-5 flex items-center" aria-hidden="true">
@@ -337,7 +334,7 @@
                   <img id="sum-img" src="./public/images/swift-dzire.jpg" alt="Selected vehicle" class="h-10 w-16 rounded-lg border border-[#e2c896]/30 object-cover" />
                   <div class="leading-tight">
                     <p id="sum-name" class="text-xs font-bold text-[#fffdf9]">Swift Dzire</p>
-                    <p id="sum-rate" class="font-mono text-[11px] text-[#e2c896]">₹11/km • 4 Seater AC</p>
+                    <p id="sum-rate" class="font-mono text-[11px] text-[#e2c896]">4 Seater AC</p>
                   </div>
                 </div>
                 <button type="submit" class="btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#d95d39] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-10px_rgba(217,93,57,0.7)] hover:bg-[#c54d2b] sm:w-auto">
@@ -580,9 +577,9 @@
             <h3 class="font-editorial mt-5 text-2xl font-bold text-[#0c211c]">Silvassa / Vapi ↔ Mumbai Airport</h3>
             <p class="mt-1 text-xs font-extrabold uppercase tracking-widest text-[#184237]">Same Fixed Fare — Pickup &amp; Drop</p>
             <div class="mt-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Swift Dzire / Hyundai Aura</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹2,500</span><a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Mumbai Airport','Fixed fare: Silvassa / Vapi ↔ Mumbai Airport (Swift Dzire / Hyundai Aura – ₹2,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Ertiga</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹3,500</span><a href="#home" onclick="presetAirport('maruti-ertiga','Silvassa / Vapi','Mumbai Airport','Fixed fare: Silvassa / Vapi ↔ Mumbai Airport (Ertiga – ₹3,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Innova Crysta</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹6,500</span><a href="#home" onclick="presetAirport('innova-crysta','Silvassa / Vapi','Mumbai Airport','Fixed fare: Silvassa / Vapi ↔ Mumbai Airport (Innova Crysta – ₹6,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Swift Dzire / Hyundai Aura</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹2,500</span><a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Mumbai Airport','Airport Transfer: Silvassa / Vapi ↔ Mumbai Airport (Swift Dzire / Hyundai Aura)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Ertiga</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹3,500</span><a href="#home" onclick="presetAirport('maruti-ertiga','Silvassa / Vapi','Mumbai Airport','Airport Transfer: Silvassa / Vapi ↔ Mumbai Airport (Ertiga)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Innova Crysta</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹6,500</span><a href="#home" onclick="presetAirport('innova-crysta','Silvassa / Vapi','Mumbai Airport','Airport Transfer: Silvassa / Vapi ↔ Mumbai Airport (Innova Crysta)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
             </div>
             <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
               <a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Mumbai Airport','Airport Drop: Silvassa / Vapi to Mumbai Airport (toll & driver charges included)')" class="flex items-center justify-center rounded-xl bg-[#112d26] px-3 py-2.5 text-xs font-bold text-[#f4f1ea]">Drop to Mumbai Airport</a>
@@ -613,9 +610,9 @@
             <h3 class="font-editorial mt-5 text-2xl font-bold text-[#0c211c]">Silvassa / Vapi ↔ Surat Airport</h3>
             <p class="mt-1 text-xs font-extrabold uppercase tracking-widest text-[#184237]">Same Fixed Fare — Pickup &amp; Drop</p>
             <div class="mt-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Swift Dzire / Hyundai Aura</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹2,500</span><a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Surat Airport','Fixed fare: Silvassa / Vapi ↔ Surat Airport (Swift Dzire / Hyundai Aura – ₹2,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Ertiga</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹3,500</span><a href="#home" onclick="presetAirport('maruti-ertiga','Silvassa / Vapi','Surat Airport','Fixed fare: Silvassa / Vapi ↔ Surat Airport (Ertiga – ₹3,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Innova Crysta</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹6,000</span><a href="#home" onclick="presetAirport('innova-crysta','Silvassa / Vapi','Surat Airport','Fixed fare: Silvassa / Vapi ↔ Surat Airport (Innova Crysta – ₹6,000 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Swift Dzire / Hyundai Aura</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹2,500</span><a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Surat Airport','Airport Transfer: Silvassa / Vapi ↔ Surat Airport (Swift Dzire / Hyundai Aura)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Ertiga</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹3,500</span><a href="#home" onclick="presetAirport('maruti-ertiga','Silvassa / Vapi','Surat Airport','Airport Transfer: Silvassa / Vapi ↔ Surat Airport (Ertiga)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Innova Crysta</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹6,000</span><a href="#home" onclick="presetAirport('innova-crysta','Silvassa / Vapi','Surat Airport','Airport Transfer: Silvassa / Vapi ↔ Surat Airport (Innova Crysta)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
             </div>
             <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
               <a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Surat Airport','Airport Drop: Silvassa / Vapi to Surat Airport (toll & driver charges included)')" class="flex items-center justify-center rounded-xl bg-[#112d26] px-3 py-2.5 text-xs font-bold text-[#f4f1ea]">Drop to Surat Airport</a>
@@ -1310,7 +1307,7 @@
     document.querySelectorAll('.acc-btn').forEach(b => b.onclick = () => { const o = b.closest('.acc-item').classList.toggle('open'); b.setAttribute('aria-expanded', o?'true':'false'); });
 
     const vSel = document.getElementById('bk-vehicle');
-    vSel.innerHTML = FLEET.map(v => `<option value="${v.id}" class="bg-[#0d251f] text-[#fffdf9]">${v.name} — ₹${v.rate}/km (${v.seat}S)</option>`).join('');
+    vSel.innerHTML = FLEET.map(v => `<option value="${v.id}" class="bg-[#0d251f] text-[#fffdf9]">${v.name} (${v.seat} Seater AC)</option>`).join('');
     let tripType = 'One-way', pax = 2;
     document.getElementById('bk-date').min = new Date().toISOString().split('T')[0];
 
@@ -1320,17 +1317,8 @@
       sImg.src = v.img;
       sImg.style.objectPosition = v.tpos;
       document.getElementById('sum-name').textContent = v.name;
-      document.getElementById('sum-rate').textContent = `₹${v.rate}/km • ${v.seat} Seater AC`;
+      document.getElementById('sum-rate').textContent = `${v.seat} Seater AC`;
       document.getElementById('pax-max').textContent = v.seat;
-      const c = (document.getElementById('bk-pickup').value + ' ' + document.getElementById('bk-dest').value).toLowerCase();
-      const box = document.getElementById('sum-fixed-box');
-      if (tripType === 'One-way' && v.group && (c.includes('silvassa')||c.includes('vapi')) && (c.includes('mumbai')||c.includes('surat'))) {
-        const isM = c.includes('mumbai');
-        const p = v.group==='sedan'?2500:v.group==='ertiga'?3500:(isM?6500:6000);
-        document.getElementById('sum-fixed-note').innerHTML = `<strong class="text-[#e2c896]">Fixed Fare:</strong> ${isM?'Mumbai':'Surat'} Airport`;
-        document.getElementById('sum-fixed-price').textContent = `₹${p.toLocaleString('en-IN')}`;
-        box.classList.remove('hidden'); box.classList.add('flex');
-      } else { box.classList.add('hidden'); box.classList.remove('flex'); }
     }
     window.selectVehicle = id => { vSel.value = id; updateSum(); };
     window.presetAirport = (id,p,d,n) => { vSel.value = id; document.getElementById('bk-pickup').value = p; document.getElementById('bk-dest').value = d; document.getElementById('bk-notes').value = n; updateSum(); };
@@ -1372,7 +1360,7 @@
       const se = (id, bad) => { document.getElementById(id).classList.toggle('hidden', !bad); if (bad) ok = false; };
       se('err-pickup', pickup.length < 2); se('err-dest', dest.length < 2); se('err-date', !date); se('err-name', name.length < 2); se('err-mobile', mobile.replace(/\D/g,'').length < 10);
       if (!ok) { e.target.classList.remove('animate-shake'); void e.target.offsetWidth; e.target.classList.add('animate-shake'); return; }
-      const msg = `Hello Travel with Vishal,\nCab Booking Enquiry:\n\nTrip: ${tripType}\nFrom: ${pickup}\nTo: ${dest}\nDate: ${date} | Time: ${time}\nPassengers: ${pax}\nVehicle: ${v.name} (₹${v.rate}/km)\nName: ${name}\nMobile: ${mobile}${notes?`\nNote: ${notes}`:''}`;
+      const msg = `Hello Travel with Vishal,\nCab Booking Enquiry:\n\nTrip: ${tripType}\nFrom: ${pickup}\nTo: ${dest}\nDate: ${date} | Time: ${time}\nPassengers: ${pax}\nVehicle: ${v.name} (${v.seat} Seater AC)\nName: ${name}\nMobile: ${mobile}${notes?`\nNote: ${notes}`:''}`;
       const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
       document.getElementById('modal-msg').textContent = msg;
