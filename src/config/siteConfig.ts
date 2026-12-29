@@ -127,7 +127,7 @@ export const SITE_CONFIG = {
   serviceCorridors: ['Silvassa', 'Vapi', 'Mumbai Airport', 'Surat Airport'],
   availabilityNote: 'Advance & scheduled bookings via WhatsApp',
   socialLinks: {
-    instagram: '',
+    instagram: 'https://www.instagram.com/travelwithvishal62?jplx=MXFlM3Jlc2xkMDBjMw==',
     facebook: '',
   },
 } as const;

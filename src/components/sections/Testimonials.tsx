@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, Star } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Instagram, MessageCircle, ShieldCheck, Star } from 'lucide-react';
 import { SITE_CONFIG, TESTIMONIALS, TestimonialItem } from '../../config/siteConfig';
 import { buildGeneralInquiryMessage, getWhatsAppUrl } from '../../utils/whatsapp';
 import { fetchApprovedTestimonials } from '../../lib/supabase';
@@ -122,6 +122,37 @@ export const Testimonials: React.FC = () => {
           </div>
           <button type="button" onClick={() => setIdx((p) => (p + 1) % total)} aria-label="Next" className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#112d26]/15 bg-[#fffdf9] text-[#112d26] hover:border-[#d95d39]"><ChevronRight className="h-4 w-4" /></button>
         </div>
+
+        {/* Instagram Profile Follow Card */}
+        <a
+          href={SITE_CONFIG.socialLinks.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ivory-card ivory-card-hover group mx-auto mt-8 flex max-w-2xl flex-col items-center justify-between gap-4 rounded-2xl border border-[#c29b57]/35 px-5 py-4 text-left sm:flex-row sm:px-6"
+        >
+          <div className="flex items-center gap-3.5">
+            <span
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-md"
+              style={{
+                background:
+                  'linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%)',
+              }}
+            >
+              <Instagram className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-editorial text-base font-bold text-[#0c211c] sm:text-lg">
+                @travelwithvishal62
+              </p>
+              <p className="text-xs font-medium text-[#4f645d]">
+                Follow Travel with Vishal on Instagram for trips, fleet photos &amp; yatra updates.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#112d26] px-4 py-2.5 text-xs font-extrabold text-[#f4f1ea] transition group-hover:bg-[#d95d39]">
+            Follow <ArrowUpRight className="h-3.5 w-3.5" />
+          </span>
+        </a>
       </div>
     </section>
   );
