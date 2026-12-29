@@ -253,13 +253,6 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
                 >
                   {SITE_CONFIG.phoneDisplay}
                 </a>
-                <span className="text-[#c29b57]">•</span>
-                <a
-                  href={`tel:${SITE_CONFIG.secondaryPhoneDisplay.replace(/\s+/g, '')}`}
-                  className="whitespace-nowrap font-mono font-extrabold text-[#0c211c] hover:text-[#d95d39]"
-                >
-                  {SITE_CONFIG.secondaryPhoneDisplay}
-                </a>
               </div>
             </motion.div>
 
@@ -316,7 +309,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
                   <div className="space-y-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e2c896]">
                     <p className="whitespace-nowrap">WhatsApp: {SITE_CONFIG.whatsappDisplay}</p>
                     <p className="whitespace-nowrap text-[#dce5e1]">
-                      Call: {SITE_CONFIG.phoneDisplay} • {SITE_CONFIG.secondaryPhoneDisplay}
+                      Call: {SITE_CONFIG.phoneDisplay}
                     </p>
                   </div>
                   <h2 className="font-editorial mt-1.5 text-2xl font-semibold text-[#fffdf9] sm:text-[1.75rem]">

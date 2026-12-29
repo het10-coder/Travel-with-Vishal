@@ -120,8 +120,7 @@ export const SITE_CONFIG = {
   whatsappNumber: '919924290217',
   whatsappDisplay: '+91 99242 90217',
   phoneDisplay: '+91 90166 01504',
-  secondaryPhoneDisplay: '+91 99242 90217',
-  callNumbers: ['+91 90166 01504', '+91 99242 90217'],
+  callNumbers: ['+91 90166 01504'],
   emailDisplay: 'Email address to be updated',
   officeLocationDisplay: 'Silvassa & Vapi Service Region (Address to be updated)',
   serviceCorridors: ['Silvassa', 'Vapi', 'Mumbai Airport', 'Surat Airport'],
@@ -423,7 +422,7 @@ export const WHY_CHOOSE_US: WhyChooseItem[] = [
     id: 'whatsapp-booking',
     title: 'Easy WhatsApp Booking',
     description:
-      'Send your trip details directly to WhatsApp (+91 99242 90217) or call +91 90166 01504 / +91 99242 90217.',
+      'Send your trip details directly to WhatsApp (+91 99242 90217) or call +91 90166 01504.',
     icon: 'message',
   },
   {
@@ -500,7 +499,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-booking',
     question: 'How does booking with Travel with Vishal work?',
     answer:
-      'Use the Reserve Your Ride form at the top of the page. Clicking Book on WhatsApp opens WhatsApp (+91 99242 90217) directly with your formatted trip details. You can also call +91 90166 01504 or +91 99242 90217. Your ride is confirmed once Travel with Vishal replies.',
+      'Use the Reserve Your Ride form at the top of the page. Clicking Book on WhatsApp opens WhatsApp (+91 99242 90217) directly with your formatted trip details. You can also call +91 90166 01504. Your ride is confirmed once Travel with Vishal replies.',
   },
   {
     id: 'faq-airport-inclusions',
