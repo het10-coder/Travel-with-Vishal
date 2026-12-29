@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-linen: #f4f1ea;
+  --color-stone-warm: #eae4d7;
+  --color-ivory: #fffdf9;
+  --color-forest-950: #0c211c;
+  --color-forest-900: #112d26;
+  --color-forest-800: #184237;
+  --color-forest-700: #215748;
+  --color-terracotta: #d95d39;
+  --color-terracotta-dark: #b84423;
+  --color-champagne: #c29b57;
+  --color-champagne-light: #e2c896;
+}
+
+@layer base {
+  html {
+    background-color: #f4f1ea;
+    color: #112d26;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #f4f1ea;
+    color: #112d26;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Warm linen scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #eae4d7;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #184237, #d95d39);
+  border-radius: 9999px;
+  border: 2px solid #eae4d7;
+}
+
+/* Editorial warm ivory card */
+.ivory-card {
+  background: #fffdf9;
+  border: 1px solid rgba(17, 45, 38, 0.11);
+  box-shadow:
+    0 1px 2px rgba(17, 45, 38, 0.04),
+    0 20px 44px -24px rgba(17, 45, 38, 0.16);
+}
+
+.ivory-card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.ivory-card-hover:hover {
+  border-color: rgba(217, 93, 57, 0.45);
+  box-shadow:
+    0 6px 16px rgba(17, 45, 38, 0.08),
+    0 28px 56px -24px rgba(17, 45, 38, 0.24);
+}
+
+/* Forest racing-green boarding-pass ticket */
+.forest-ticket {
+  background: linear-gradient(155deg, #14372e 0%, #0d251f 58%, #102e26 100%);
+  border: 1px solid rgba(194, 155, 87, 0.38);
+  box-shadow:
+    0 32px 72px -24px rgba(12, 33, 28, 0.48),
+    inset 0 1px 0 rgba(226, 200, 150, 0.22);
+}
+
+.text-sunset-gradient {
+  display: inline-block;
+  background: linear-gradient(115deg, #9c3114 0%, #c84b28 55%, #b33d1b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-top: 0.04em;
+  padding-right: 0.08em;
+  padding-bottom: 0.36em;
+  margin-bottom: -0.36em;
+}
+
+/* Subtle linen grain dots & editorial lines */
+.bg-linen-dots {
+  background-image: radial-gradient(rgba(17, 45, 38, 0.1) 1.1px, transparent 1.1px);
+  background-size: 28px 28px;
+}
+
+.bg-radial-soft {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 32%, transparent 100%);
+}
+
+/* Button sheen */
+@keyframes sheen {
+  0% { transform: translateX(-125%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-125%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: sheen 0.8s ease forwards;
+}
+
+/* Motion graphics keyframes */
+@keyframes floatOrb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.05); }
+}
+@keyframes roadDashScroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -120; }
+}
+@keyframes cloudDrift {
+  from { transform: translateX(-180px); }
+  to { transform: translateX(1580px); }
+}
+@keyframes driveLR {
+  0% { transform: translateX(-340px); }
+  100% { transform: translateX(1560px); }
+}
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes bodyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.4px); }
+}
+@keyframes breezeFade {
+  0%, 100% { opacity: 0.25; transform: translateX(0); }
+  50% { opacity: 0.72; transform: translateX(-9px); }
+}
+@keyframes planeGlide {
+  0% { transform: translate(-80px, 32px) rotate(-5deg); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(620px, -6px) rotate(1deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(1480px, 26px) rotate(5deg); opacity: 0; }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes gentleWave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.anim-float { animation: floatOrb 13s ease-in-out infinite; }
+.anim-road-dash { animation: roadDashScroll 1.5s linear infinite; }
+.anim-road-dash-fast { animation: roadDashScroll 1.05s linear infinite; }
+.anim-cloud-1 { animation: cloudDrift 34s linear infinite; }
+.anim-cloud-2 { animation: cloudDrift 48s linear infinite -18s; }
+.anim-cloud-3 { animation: cloudDrift 28s linear infinite -9s; }
+.anim-car-drive { animation: driveLR 13s linear infinite; }
+.anim-traveller-drive { animation: driveLR 18s linear infinite -7s; }
+.anim-wheel { transform-box: fill-box; transform-origin: center; animation: wheelSpin 0.65s linear infinite; }
+.anim-bounce { animation: bodyBounce 0.55s ease-in-out infinite; }
+.anim-bounce-slow { animation: bodyBounce 0.72s ease-in-out infinite; }
+.anim-breeze { animation: breezeFade 0.9s ease-in-out infinite; }
+.anim-plane { animation: planeGlide 11s ease-in-out infinite; }
+.anim-spin-slow { transform-box: fill-box; transform-origin: center; animation: spinSlow 26s linear infinite; }
+.anim-wave { transform-box: fill-box; transform-origin: bottom center; animation: gentleWave 1.1s ease-in-out infinite; }
+.anim-marquee { animation: marqueeScroll 28s linear infinite; }
+
+/* Champagne calendar icons inside forest ticket */
+.ticket-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.84) sepia(0.35) saturate(1.4) hue-rotate(8deg);
+  cursor: pointer;
+}
+
+/* Real live highway Ken Burns camera motion & subtle lane sheen */
+@keyframes highwayDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.6%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes speedStreak {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+/* Translucent floating glass showroom card over real live highway */
+.fleet-glass-card {
+  background: linear-gradient(155deg, rgba(16, 44, 37, 0.78) 0%, rgba(10, 29, 24, 0.86) 100%);
+  border: 1px solid rgba(226, 200, 150, 0.28);
+  box-shadow:
+    0 24px 60px -22px rgba(4, 15, 12, 0.65),
+    inset 0 1px 0 rgba(255, 253, 249, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.fleet-glass-card:hover {
+  border-color: rgba(226, 200, 150, 0.68);
+  box-shadow:
+    0 32px 72px -20px rgba(4, 15, 12, 0.78),
+    0 0 0 1px rgba(217, 93, 57, 0.28);
+}
+
+.anim-highway-live {
+  animation: highwayDrift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-speed-streak {
+  animation: speedStreak 7.5s ease-in-out infinite;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-road-dash, .anim-highway-live, .anim-speed-streak, .anim-marquee, .btn-sheen::after {
+    animation: none !important;
+  }
+}

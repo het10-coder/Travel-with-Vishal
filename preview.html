@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel with Vishal | Boutique Chauffeur &amp; Cab Service</title>
+  <link rel="icon" type="image/jpeg" href="./public/images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { background: #f4f1ea; color: #112d26; overflow-x: clip; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-editorial { font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #ebe5d8; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #184237, #d95d39); border-radius: 9999px; border: 2px solid #ebe5d8; }
+
+    .ivory-card { background: #fffdf9; border: 1px solid rgba(17,45,38,0.11); box-shadow: 0 1px 2px rgba(17,45,38,0.04), 0 20px 44px -24px rgba(17,45,38,0.16); }
+    .ivory-hover { transition: transform .35s var(--ease), border-color .3s ease, box-shadow .35s ease; }
+    .ivory-hover:hover { border-color: rgba(217,93,57,0.48); box-shadow: 0 6px 16px rgba(17,45,38,0.08), 0 28px 56px -24px rgba(17,45,38,0.24); }
+    .forest-ticket { background: linear-gradient(155deg, #14372e 0%, #0d251f 58%, #102e26 100%); border: 1px solid rgba(194,155,87,0.38); box-shadow: 0 32px 72px -24px rgba(12,33,28,0.48), inset 0 1px 0 rgba(226,200,150,0.22); }
+    .text-sunset { display: inline-block; background: linear-gradient(115deg, #9c3114 0%, #c84b28 55%, #b33d1b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-top: .04em; padding-right: .08em; padding-bottom: .36em; margin-bottom: -.36em; }
+    .bg-dots { background-image: radial-gradient(rgba(17,45,38,0.1) 1.1px, transparent 1.1px); background-size: 28px 28px; }
+    .ticket-input::-webkit-calendar-picker-indicator { filter: invert(.84) sepia(.35) saturate(1.4) hue-rotate(8deg); cursor: pointer; }
+
+    .btn-sheen { position: relative; overflow: hidden; }
+    .btn-sheen::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); transform: translateX(-125%) skewX(-18deg); pointer-events: none; }
+    .btn-sheen:hover::after { animation: sheen .8s ease forwards; }
+    @keyframes sheen { to { transform: translateX(240%) skewX(-18deg); } }
+
+    @keyframes roadDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -120; } }
+    @keyframes cloudDrift { from { transform: translateX(-180px); } to { transform: translateX(1580px); } }
+    @keyframes driveLR { 0% { transform: translateX(-340px); } 100% { transform: translateX(1560px); } }
+    @keyframes wheelSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.4px); } }
+    @keyframes breeze { 0%,100% { opacity: .25; transform: translateX(0); } 50% { opacity: .72; transform: translateX(-9px); } }
+    @keyframes planeGlide { 0% { transform: translate(-80px, 32px) rotate(-5deg); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(620px, -6px) rotate(1deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(1480px, 26px) rotate(5deg); opacity: 0; } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes wave { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(16deg); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes preBar { from { width: 0%; } to { width: 100%; } }
+    @keyframes preCar { from { transform: translateX(-24px); } to { transform: translateX(196px); } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    @keyframes dotTravel { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
+    @keyframes dotReturn { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
+    .tariff-bg-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 1.15s ease-in-out, transform 4.5s ease-out; }
+    .tariff-bg-slide.active { opacity: 1; transform: scale(1.11); }
+    .service-bg-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transform: scale(1.04); transition: opacity 1.15s ease-in-out, transform 4.8s ease-out; }
+    .service-bg-slide.active { opacity: 1; transform: scale(1.12); }
+    .route-dot-fwd { offset-path: path("M 10 21 Q 110 3 210 21"); animation: dotTravel 2.9s ease-in-out infinite; }
+    .route-dot-rev { offset-path: path("M 210 35 Q 110 53 10 35"); animation: dotReturn 2.9s ease-in-out infinite -1.4s; }
+
+    @keyframes highwayDrift { 0% { transform: scale(1.02) translate3d(0,0,0); } 50% { transform: scale(1.1) translate3d(-1.6%,-0.8%,0); } 100% { transform: scale(1.02) translate3d(0,0,0); } }
+    @keyframes speedStreak { 0% { transform: translateX(-120%) skewX(-24deg); opacity: 0; } 35% { opacity: .4; } 100% { transform: translateX(260%) skewX(-24deg); opacity: 0; } }
+    .anim-highway-live { animation: highwayDrift 22s ease-in-out infinite; will-change: transform; }
+    .anim-speed-streak { animation: speedStreak 7.5s ease-in-out infinite; }
+    .anim-road-dash { animation: roadDash 1.5s linear infinite; }
+    .anim-road-dash-fast { animation: roadDash 1.05s linear infinite; }
+    .anim-cloud-1 { animation: cloudDrift 34s linear infinite; }
+    .anim-cloud-2 { animation: cloudDrift 48s linear infinite -18s; }
+    .anim-car-drive { animation: driveLR 13s linear infinite; }
+    .anim-traveller-drive { animation: driveLR 18s linear infinite -7s; }
+    .anim-wheel { transform-box: fill-box; transform-origin: center; animation: wheelSpin .65s linear infinite; }
+    .anim-bounce { animation: bounce .55s ease-in-out infinite; }
+    .anim-bounce-slow { animation: bounce .72s ease-in-out infinite; }
+    .anim-breeze { animation: breeze .9s ease-in-out infinite; }
+    .anim-plane { animation: planeGlide 11s ease-in-out infinite; }
+    .anim-spin-slow { transform-box: fill-box; transform-origin: center; animation: spinSlow 26s linear infinite; }
+    .anim-wave { transform-box: fill-box; transform-origin: bottom center; animation: wave 1.1s ease-in-out infinite; }
+    .anim-marquee { animation: marquee 28s linear infinite; }
+    .pre-bar { animation: preBar .88s var(--ease) forwards; }
+    .pre-car { animation: preCar .88s var(--ease) forwards; }
+    .animate-shake { animation: shake .34s ease; }
+    .route-glow-dot { offset-path: path("M 8 26 Q 110 2 212 26"); animation: dotTravel 3.1s ease-in-out infinite; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .hero-word { display: block; overflow: hidden; padding-top: .04em; padding-bottom: .36em; padding-right: .1em; margin-bottom: -.28em; }
+    .hero-word > span { display: inline-block; transform: translateY(108%); opacity: 0; transition: transform .72s var(--ease), opacity .72s var(--ease); padding-bottom: .36em; margin-bottom: -.36em; }
+    body.hero-ready .hero-word > span { transform: translateY(0); opacity: 1; }
+
+    .tilt-wrap { perspective: 1100px; }
+    .fleet-glass-card {
+      background: linear-gradient(155deg, rgba(16, 44, 37, 0.78) 0%, rgba(10, 29, 24, 0.88) 100%);
+      border: 1px solid rgba(226, 200, 150, 0.28);
+      box-shadow: 0 24px 60px -22px rgba(4, 15, 12, 0.65), inset 0 1px 0 rgba(255, 253, 249, 0.14);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      transition: transform .35s var(--ease), border-color .3s ease, box-shadow .35s ease;
+    }
+    .fleet-glass-card:hover {
+      border-color: rgba(226, 200, 150, 0.68);
+      box-shadow: 0 32px 72px -20px rgba(4, 15, 12, 0.78), 0 0 0 1px rgba(217, 93, 57, 0.3);
+    }
+    @keyframes semiFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes arcPulse { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -160; } }
+    .semi-float { animation: semiFloat var(--fdur, 5.2s) ease-in-out var(--fdelay, 0s) infinite; }
+    .arc-dash-anim { animation: arcPulse 7s linear infinite; }
+    .semi-pod-wrap { perspective: 1100px; }
+    .semi-pod {
+      transform-style: preserve-3d;
+      transform: scale(var(--dscale, 0.96)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+      transition: transform .48s var(--ease), opacity .45s var(--ease), filter .45s ease, border-color .3s ease, box-shadow .35s ease;
+      background: rgba(11, 32, 27, 0.92);
+      border: 1px solid rgba(226, 200, 150, 0.35);
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.82);
+    }
+    .semi-pod:hover { border-color: rgba(226, 200, 150, 0.82); }
+    .semi-pod.is-spot {
+      transform: scale(1.05) rotateY(0deg) rotateZ(0deg);
+      border-color: #e2c896;
+      background: rgba(14, 42, 34, 0.96);
+      box-shadow: 0 26px 58px -16px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(217, 93, 57, 0.48), 0 0 38px -8px rgba(226, 200, 150, 0.34);
+    }
+    .semi-pod.is-dim {
+      opacity: 0.16;
+      transform: scale(0.84) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+      filter: blur(1.5px);
+      pointer-events: none;
+    }
+    .pod-overlay { transform: translateY(12px); opacity: 0; pointer-events: none; transition: transform .28s var(--ease), opacity .25s ease; }
+    .semi-pod.is-spot .pod-overlay { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .semi-arc-layer { will-change: transform; transition: transform .15s ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      .semi-float, .arc-dash-anim { animation: none; }
+    }
+    .tilt-card { transform-style: preserve-3d; transition: transform .2s ease-out, border-color .3s ease; will-change: transform; }
+    .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }
+    .acc-item.open .acc-body { grid-template-rows: 1fr; }
+    .acc-inner { overflow: hidden; }
+    .acc-icon { transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); background: #d95d39; border-color: #d95d39; color: #fff; }
+  </style>
+</head>
+<body class="bg-[#f4f1ea] text-[#112d26] selection:bg-[#d95d39]/20">
+
+  <!-- EDITORIAL PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#f4f1ea] px-6 transition-transform duration-700" style="transition-timing-function:cubic-bezier(0.22,1,0.36,1);">
+    <div class="bg-dots pointer-events-none absolute inset-0 opacity-55"></div>
+    <div class="relative flex flex-col items-center gap-4">
+      <img src="./public/images/logo.jpg" alt="Travel with Vishal logo" class="h-36 w-36 object-contain mix-blend-multiply sm:h-44 sm:w-44" />
+      <div class="relative mt-1 h-6 w-56 overflow-hidden">
+        <div class="absolute bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#112d26]/15"></div>
+        <div class="pre-bar absolute bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#112d26] via-[#c29b57] to-[#d95d39]"></div>
+        <svg viewBox="0 0 46 22" class="pre-car absolute bottom-1 h-4 w-9" fill="none">
+          <path d="M4 15 L6 9 L14 4 L30 4 L36 9 L42 11 L42 16 L4 16 Z" fill="#112d26"/>
+          <path d="M15 6 L28 6 L33 10 L13 10 Z" fill="#e2c896"/>
+          <circle cx="13" cy="17" r="3.2" fill="#d95d39"/><circle cx="34" cy="17" r="3.2" fill="#d95d39"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112d26] via-[#c29b57] to-[#d95d39]"></div>
+
+  <!-- NAVBAR -->
+  <header class="fixed inset-x-0 top-0 z-50 py-3.5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between rounded-2xl border border-[#112d26]/15 bg-[#fffdf9]/95 px-4 py-2.5 shadow-[0_14px_38px_-18px_rgba(17,45,38,0.28)] backdrop-blur-xl sm:px-5">
+        <a href="#home" class="flex shrink-0 items-center gap-3">
+          <img src="./public/images/logo.jpg" alt="Travel with Vishal logo" class="h-12 w-12 rounded-lg object-contain mix-blend-multiply sm:h-13 sm:w-13" />
+          <span class="font-editorial whitespace-nowrap text-xl font-bold tracking-tight text-[#0c211c] sm:text-2xl xl:text-[1.65rem]">Travel with Vishal</span>
+        </a>
+        <nav class="hidden items-center gap-1 lg:flex xl:gap-1.5">
+          <a href="#home" class="rounded-xl bg-[#ebe5d8] px-3.5 py-2 text-sm font-extrabold text-[#0c211c] xl:px-4 xl:text-[15px]">Reserve</a>
+          <a href="#fleet" class="rounded-xl px-3.5 py-2 text-sm font-extrabold text-[#2f4941] hover:text-[#0c211c] xl:px-4 xl:text-[15px]">Fleet</a>
+          <a href="#pricing" class="rounded-xl px-3.5 py-2 text-sm font-extrabold text-[#2f4941] hover:text-[#0c211c] xl:px-4 xl:text-[15px]">Fares</a>
+          <a href="#airport-transfers" class="rounded-xl px-3.5 py-2 text-sm font-extrabold text-[#2f4941] hover:text-[#0c211c] xl:px-4 xl:text-[15px]">Airports</a>
+          <a href="#services" class="rounded-xl px-3.5 py-2 text-sm font-extrabold text-[#2f4941] hover:text-[#0c211c] xl:px-4 xl:text-[15px]">Services</a>
+          <a href="#faq" class="rounded-xl px-3.5 py-2 text-sm font-extrabold text-[#2f4941] hover:text-[#0c211c] xl:px-4 xl:text-[15px]">FAQ</a>
+        </nav>
+        <div class="flex shrink-0 items-center gap-2">
+          <a href="https://wa.me/919924290217?text=Hello%20Travel%20with%20Vishal%2C%20I%20would%20like%20to%20enquire%20about%20a%20cab." target="_blank" rel="noopener noreferrer" class="btn-sheen hidden items-center gap-2 rounded-xl bg-[#112d26] px-5 py-2.5 text-sm font-extrabold text-[#f4f1ea] hover:bg-[#d95d39] transition sm:inline-flex xl:text-[15px]">WhatsApp</a>
+          <button id="menu-open" aria-label="Open menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#112d26]/15 bg-[#f4f1ea] text-[#112d26] lg:hidden">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="fixed inset-0 z-[70] hidden flex-col bg-[#f4f1ea] lg:hidden">
+    <div class="flex items-center justify-between border-b border-[#112d26]/10 px-6 py-5">
+      <span class="font-editorial text-xl font-semibold text-[#112d26]">Travel with Vishal</span>
+      <button id="menu-close" class="h-10 w-10 rounded-xl border border-[#112d26]/15 bg-[#fffdf9]">✕</button>
+    </div>
+    <nav class="flex flex-1 flex-col justify-center gap-2.5 px-6">
+      <a href="#home" class="m-link font-editorial flex justify-between rounded-2xl border border-[#112d26]/10 bg-[#fffdf9] px-5 py-4 text-xl font-semibold">Reserve <span class="text-[#d95d39]">↗</span></a>
+      <a href="#fleet" class="m-link font-editorial flex justify-between rounded-2xl border border-[#112d26]/10 bg-[#fffdf9] px-5 py-4 text-xl font-semibold">Fleet <span class="text-[#d95d39]">↗</span></a>
+      <a href="#pricing" class="m-link font-editorial flex justify-between rounded-2xl border border-[#112d26]/10 bg-[#fffdf9] px-5 py-4 text-xl font-semibold">Fares <span class="text-[#d95d39]">↗</span></a>
+      <a href="#airport-transfers" class="m-link font-editorial flex justify-between rounded-2xl border border-[#112d26]/10 bg-[#fffdf9] px-5 py-4 text-xl font-semibold">Airports <span class="text-[#d95d39]">↗</span></a>
+      <a href="#services" class="m-link font-editorial flex justify-between rounded-2xl border border-[#112d26]/10 bg-[#fffdf9] px-5 py-4 text-xl font-semibold">Services <span class="text-[#d95d39]">↗</span></a>
+      <a href="#faq" class="m-link font-editorial flex justify-between rounded-2xl border border-[#112d26]/10 bg-[#fffdf9] px-5 py-4 text-xl font-semibold">FAQ <span class="text-[#d95d39]">↗</span></a>
+    </nav>
+    <div class="space-y-2.5 p-6">
+      <a href="https://wa.me/919924290217" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-2xl bg-[#d95d39] py-3.5 text-sm font-bold text-white">WhatsApp: +91 99242 90217</a>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="tel:+919016601504" class="flex items-center justify-center rounded-xl border border-[#112d26]/20 bg-[#fffdf9] py-3 text-xs font-extrabold text-[#112d26]">Call: 90166 01504</a>
+        <a href="tel:+919924290217" class="flex items-center justify-center rounded-xl border border-[#112d26]/20 bg-[#fffdf9] py-3 text-xs font-extrabold text-[#112d26]">Call: 99242 90217</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO + REAL LIVE-MOTION MUMBAI HIGHWAY BACKGROUND -->
+    <section id="home" class="relative overflow-hidden bg-[#f4f1ea] pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="./public/images/mumbai-highway.jpg" alt="Real sunlit Mumbai Bandra-Worli Sea Link highway with moving cars" class="anim-highway-live h-full w-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#f4f1ea]/95 via-[#f4f1ea]/70 to-[#0c211c]/30 sm:via-[#f4f1ea]/60 lg:to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#f4f1ea]/90 via-transparent to-[#f4f1ea]/45"></div>
+        <div class="anim-speed-streak absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <!-- Compact BOLD editorial intro -->
+          <div class="lg:col-span-5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#112d26]/15 bg-[#fffdf9] px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#184237] shadow-sm">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span> Travel with Vishal
+            </span>
+            <h1 class="font-editorial mt-5 text-[2.85rem] font-bold leading-[1.12] tracking-[-0.015em] text-[#0c211c] sm:text-5xl lg:text-[4.15rem]">
+              <span class="hero-word"><span class="font-bold" style="transition-delay:.08s">Your Journey.</span></span>
+              <span class="hero-word"><span class="text-sunset font-bold" style="transition-delay:.2s">Our Priority.</span></span>
+            </h1>
+            <p class="mt-4 max-w-md text-[15px] font-semibold leading-relaxed text-[#183830]">
+              Comfortable <strong>AC cabs</strong>, fixed <strong>Mumbai &amp; Surat Airport</strong> transfers, and <strong>17-seater group vans</strong>—booked easily on <strong>WhatsApp</strong>.
+            </p>
+            <div class="mt-6 w-fit max-w-full rounded-2xl border border-[#112d26]/15 bg-[#fffdf9]/95 px-4 py-3 text-xs font-extrabold text-[#0c211c] shadow-sm backdrop-blur-md">
+              <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+                <span class="whitespace-nowrap"><strong class="font-mono text-base font-extrabold text-[#d95d39]">₹11/km</strong> Onwards</span>
+                <span class="h-3.5 w-px bg-[#112d26]/20"></span>
+                <span class="whitespace-nowrap">4–17 Seater AC</span>
+              </div>
+              <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#112d26]/10 pt-2 text-[11px] font-bold text-[#183830]">
+                <span class="whitespace-nowrap uppercase tracking-wider text-[#d95d39]">Call</span>
+                <a href="tel:+919016601504" class="whitespace-nowrap font-mono font-extrabold text-[#0c211c] hover:text-[#d95d39]">+91 90166 01504</a>
+                <span class="text-[#c29b57]">•</span>
+                <a href="tel:+919924290217" class="whitespace-nowrap font-mono font-extrabold text-[#0c211c] hover:text-[#d95d39]">+91 99242 90217</a>
+              </div>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#c29b57]/50 bg-[#0c211c]/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e2c896] shadow-md backdrop-blur-md">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]"></span>
+              Silvassa • Vapi • Mumbai • Surat
+            </div>
+          </div>
+
+          <!-- Forest Racing-Green Boarding-Pass Reserve Your Ride Ticket -->
+          <div id="reserve" class="lg:col-span-7">
+            <form id="booking-form" novalidate class="forest-ticket relative overflow-hidden rounded-[2rem] p-5 text-[#f4f1ea] sm:p-7">
+              <div class="mb-5 flex flex-col gap-3 border-b border-dashed border-[#e2c896]/30 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="min-w-0">
+                  <div class="space-y-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e2c896]">
+                    <p class="whitespace-nowrap">WhatsApp: +91 99242 90217</p>
+                    <p class="whitespace-nowrap text-[#dce5e1]">Call: +91 90166 01504 • +91 99242 90217</p>
+                  </div>
+                  <h2 class="font-editorial mt-1.5 text-2xl font-semibold text-[#fffdf9] sm:text-[1.75rem]">Reserve Your Ride</h2>
+                </div>
+                <div class="inline-flex w-fit shrink-0 rounded-xl border border-[#e2c896]/25 bg-black/25 p-1">
+                  <button type="button" data-trip="One-way" class="trip-btn whitespace-nowrap rounded-lg bg-[#e2c896] px-3.5 py-1.5 text-xs font-bold text-[#0c211c]">One-way</button>
+                  <button type="button" data-trip="Round trip" class="trip-btn whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-bold text-[#dce5e1]">Round trip</button>
+                </div>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 flex justify-between text-[11px] font-medium text-[#e2c896]"><span>From *</span><span id="err-pickup" class="hidden text-[#ff9c80]">Required</span></label>
+                  <input id="bk-pickup" type="text" placeholder="Silvassa / Vapi" class="ticket-input w-full rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3.5 py-2.5 text-sm text-[#fffdf9] placeholder-[#b9cbc5]/55 outline-none focus:border-[#e2c896]" />
+                </div>
+                <div>
+                  <label class="mb-1 flex justify-between text-[11px] font-medium text-[#e2c896]"><span>To *</span><span id="err-dest" class="hidden text-[#ff9c80]">Required</span></label>
+                  <input id="bk-dest" type="text" placeholder="Mumbai / Surat Airport" class="ticket-input w-full rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3.5 py-2.5 text-sm text-[#fffdf9] placeholder-[#b9cbc5]/55 outline-none focus:border-[#e2c896]" />
+                </div>
+                <div>
+                  <label class="mb-1 flex justify-between text-[11px] font-medium text-[#e2c896]"><span>Date *</span><span id="err-date" class="hidden text-[#ff9c80]">Required</span></label>
+                  <input id="bk-date" type="date" class="ticket-input w-full rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3.5 py-2.5 text-sm text-[#fffdf9] outline-none focus:border-[#e2c896]" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-[11px] font-medium text-[#e2c896]">Pickup Time</label>
+                  <input id="bk-time" type="time" value="09:00" class="ticket-input w-full rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3.5 py-2.5 text-sm text-[#fffdf9] outline-none focus:border-[#e2c896]" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-[11px] font-medium text-[#e2c896]">Vehicle</label>
+                  <select id="bk-vehicle" class="w-full cursor-pointer rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3 py-2.5 text-sm text-[#fffdf9] outline-none focus:border-[#e2c896]"></select>
+                </div>
+                <div>
+                  <label class="mb-1 block text-[11px] font-medium text-[#e2c896]">Passengers</label>
+                  <div class="flex items-center justify-between rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3 py-1.5">
+                    <span class="text-sm font-semibold text-[#fffdf9]"><span id="pax-val" class="font-mono">2</span> / <span id="pax-max">4</span></span>
+                    <div class="flex gap-1">
+                      <button type="button" id="pax-dec" class="h-7 w-7 rounded-lg border border-[#e2c896]/30 bg-black/20 font-bold hover:bg-[#e2c896] hover:text-[#0c211c]">−</button>
+                      <button type="button" id="pax-inc" class="h-7 w-7 rounded-lg border border-[#e2c896]/30 bg-black/20 font-bold hover:bg-[#e2c896] hover:text-[#0c211c]">+</button>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label class="mb-1 flex justify-between text-[11px] font-medium text-[#e2c896]"><span>Name *</span><span id="err-name" class="hidden text-[#ff9c80]">Required</span></label>
+                  <input id="bk-name" type="text" placeholder="Your name" class="w-full rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3.5 py-2.5 text-sm text-[#fffdf9] placeholder-[#b9cbc5]/55 outline-none focus:border-[#e2c896]" />
+                </div>
+                <div>
+                  <label class="mb-1 flex justify-between text-[11px] font-medium text-[#e2c896]"><span>Mobile *</span><span id="err-mobile" class="hidden text-[#ff9c80]">10 digits</span></label>
+                  <input id="bk-mobile" type="tel" placeholder="10-digit number" class="w-full rounded-xl border border-[#e2c896]/25 bg-white/[0.07] px-3.5 py-2.5 text-sm text-[#fffdf9] placeholder-[#b9cbc5]/55 outline-none focus:border-[#e2c896]" />
+                </div>
+                <div class="sm:col-span-2">
+                  <input id="bk-notes" type="text" placeholder="Optional note (flight no., extra luggage, 8h/80km local duty...)" class="w-full rounded-xl border border-[#e2c896]/20 bg-white/[0.06] px-3.5 py-2.5 text-sm text-[#fffdf9] placeholder-[#b9cbc5]/55 outline-none focus:border-[#e2c896]" />
+                </div>
+              </div>
+
+              <div id="sum-fixed-box" class="mt-3.5 hidden items-center justify-between gap-2 rounded-xl border border-[#e2c896]/45 bg-[#e2c896]/15 px-3.5 py-2 text-xs">
+                <span id="sum-fixed-note"></span>
+                <span id="sum-fixed-price" class="font-mono text-base font-bold text-[#e2c896]"></span>
+              </div>
+
+              <!-- Ticket tear notches -->
+              <div class="relative my-5 flex items-center" aria-hidden="true">
+                <span class="-ml-8 h-5 w-5 rounded-full bg-[#0d251f]/65 ring-1 ring-[#e2c896]/25"></span>
+                <span class="h-px flex-1 border-t border-dashed border-[#e2c896]/40"></span>
+                <span class="-mr-8 h-5 w-5 rounded-full bg-[#0d251f]/65 ring-1 ring-[#e2c896]/25"></span>
+              </div>
+
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-3">
+                  <img id="sum-img" src="./public/images/swift-dzire.jpg" alt="Selected vehicle" class="h-10 w-16 rounded-lg border border-[#e2c896]/30 object-cover" />
+                  <div class="leading-tight">
+                    <p id="sum-name" class="text-xs font-bold text-[#fffdf9]">Swift Dzire</p>
+                    <p id="sum-rate" class="font-mono text-[11px] text-[#e2c896]">₹11/km • 4 Seater AC</p>
+                  </div>
+                </div>
+                <button type="submit" class="btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#d95d39] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-10px_rgba(217,93,57,0.7)] hover:bg-[#c54d2b] sm:w-auto">
+                  Book on WhatsApp →
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE RIBBON -->
+    <div class="overflow-hidden border-y border-[#c29b57]/30 bg-[#112d26] py-3 text-[#f4f1ea]" aria-hidden="true">
+      <div class="anim-marquee flex w-max items-center gap-8 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.22em]">
+        <span>Silvassa &amp; Vapi</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Mumbai Airport</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Surat Airport</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Swift Dzire ₹11/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Hyundai Aura ₹12/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Ertiga ₹13/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Innova Crysta ₹20/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Urbania ₹35/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Tempo Traveller ₹30/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Silvassa &amp; Vapi</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Mumbai Airport</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Surat Airport</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Swift Dzire ₹11/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Hyundai Aura ₹12/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Ertiga ₹13/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Innova Crysta ₹20/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Urbania ₹35/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+        <span>Tempo Traveller ₹30/km</span><span class="h-1.5 w-1.5 rotate-45 bg-[#d95d39]"></span>
+      </div>
+    </div>
+
+    <!-- 3. ABOUT -->
+    <section id="about" class="bg-[#f4f1ea] py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-5xl text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#112d26]/15 bg-[#fffdf9] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#184237]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>About Travel with Vishal</span>
+          <h2 class="font-editorial mt-4 text-3xl font-bold leading-[1.12] text-[#0c211c] sm:text-4xl lg:text-5xl">Trusted Rides. Transparent Pricing.</h2>
+          <p class="mx-auto mt-3.5 max-w-2xl text-sm font-medium leading-relaxed text-[#3f554e] sm:text-base">Well-maintained AC vehicles, experienced drivers, and clear fixed rates serving Silvassa, Vapi, Mumbai Airport, and Surat Airport.</p>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+          <div class="reveal ivory-card ivory-hover flex flex-col justify-between rounded-2xl p-6 text-center sm:p-7">
+            <p class="whitespace-nowrap font-editorial text-3xl font-bold tracking-tight text-[#0c211c] sm:text-4xl"><span class="counter" data-target="6">0</span></p>
+            <p class="mt-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#d95d39]">AC Vehicles</p>
+            <p class="mt-1 text-xs font-medium text-[#4f645d]">Sedans, MPVs &amp; vans</p>
+          </div>
+          <div class="reveal ivory-card ivory-hover flex flex-col justify-between rounded-2xl p-6 text-center sm:p-7">
+            <p class="whitespace-nowrap font-editorial text-3xl font-bold tracking-tight text-[#0c211c] sm:text-4xl">₹<span class="counter" data-target="11">0</span>/km</p>
+            <p class="mt-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#d95d39]">Starting Fare</p>
+            <p class="mt-1 text-xs font-medium text-[#4f645d]">Swift Dzire AC</p>
+          </div>
+          <div class="reveal ivory-card ivory-hover flex flex-col justify-between rounded-2xl p-6 text-center sm:p-7">
+            <p class="whitespace-nowrap font-editorial text-3xl font-bold tracking-tight text-[#0c211c] sm:text-4xl"><span class="counter" data-target="17">0</span> Seats</p>
+            <p class="mt-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#d95d39]">Max Capacity</p>
+            <p class="mt-1 text-xs font-medium text-[#4f645d]">Urbania &amp; Tempo Traveller</p>
+          </div>
+          <div class="reveal ivory-card ivory-hover flex flex-col justify-between rounded-2xl p-6 text-center sm:p-7">
+            <p class="whitespace-nowrap font-editorial text-3xl font-bold tracking-tight text-[#0c211c] sm:text-4xl"><span class="counter" data-target="2">0</span> Airports</p>
+            <p class="mt-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#d95d39]">Fixed Fares</p>
+            <p class="mt-1 text-xs font-medium text-[#4f645d]">Mumbai &amp; Surat Airport</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FLEET — CINEMATIC SEMICIRCULAR HIGHWAY SHOWCASE -->
+    <section id="fleet" class="relative overflow-hidden bg-[#061612] py-14 sm:py-16 lg:py-20">
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+
+      <div class="relative z-30 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
+          <div class="reveal">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-white/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#e2c896]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Cinematic Highway Showroom</span>
+            <h2 class="font-editorial mt-2.5 text-3xl font-bold text-[#fffdf9] drop-shadow-sm sm:text-4xl lg:text-5xl">Six Vehicles. One Highway.</h2>
+          </div>
+          <div class="no-scrollbar flex flex-nowrap gap-1 overflow-x-auto rounded-2xl border border-[#e2c896]/40 bg-[#0c211c]/90 p-1.5 shadow-lg backdrop-blur-md">
+            <button data-cat="all" class="flt-btn whitespace-nowrap rounded-xl bg-[#e2c896] px-3.5 py-2 text-xs font-extrabold text-[#0c211c]">All (6)</button>
+            <button data-cat="sedan" class="flt-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold text-[#dce5e1] hover:text-white">Sedans</button>
+            <button data-cat="mpv" class="flt-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold text-[#dce5e1] hover:text-white">MPVs</button>
+            <button data-cat="van" class="flt-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold text-[#dce5e1] hover:text-white">17-Seater</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP & TABLET: SEMICIRCULAR CURVED STAGE + LIVE 3D PERSPECTIVE HIGHWAY -->
+      <div class="relative mx-auto mt-6 hidden max-w-[1440px] overflow-hidden md:block">
+        <div class="relative h-[710px] w-full lg:h-[670px] xl:h-[750px]">
+          <div class="absolute inset-0 z-0">
+            <canvas id="fleet-highway-canvas" aria-hidden="true" class="pointer-events-none block h-full w-full"></canvas>
+          </div>
+
+          <!-- Symmetrical Champagne-Gold Orbital Arc Guide Rails -->
+          <svg viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true" class="pointer-events-none absolute inset-0 z-10 h-full w-full">
+            <defs>
+              <linearGradient id="semiGoldRail" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(226,200,150,0.08)"/>
+                <stop offset="50%" stop-color="rgba(226,200,150,0.72)"/>
+                <stop offset="100%" stop-color="rgba(226,200,150,0.08)"/>
+              </linearGradient>
+            </defs>
+            <path d="M 412 18 C 122 140 122 548 412 670" fill="none" stroke="url(#semiGoldRail)" stroke-width="2"/>
+            <path d="M 442 32 C 162 150 162 538 442 656" fill="none" stroke="rgba(226,200,150,0.3)" stroke-width="1.3" stroke-dasharray="6 10" class="arc-dash-anim"/>
+            <path d="M 1028 18 C 1318 140 1318 548 1028 670" fill="none" stroke="url(#semiGoldRail)" stroke-width="2"/>
+            <path d="M 998 32 C 1278 150 1278 538 998 656" fill="none" stroke="rgba(226,200,150,0.3)" stroke-width="1.3" stroke-dasharray="6 10" class="arc-dash-anim"/>
+            <circle cx="280" cy="112" r="4.5" fill="#e2c896" opacity="0.7"/>
+            <circle cx="176" cy="345" r="4.5" fill="#e2c896" opacity="0.7"/>
+            <circle cx="280" cy="576" r="4.5" fill="#e2c896" opacity="0.7"/>
+            <circle cx="1160" cy="112" r="4.5" fill="#e2c896" opacity="0.7"/>
+            <circle cx="1264" cy="345" r="4.5" fill="#e2c896" opacity="0.7"/>
+            <circle cx="1160" cy="576" r="4.5" fill="#e2c896" opacity="0.7"/>
+          </svg>
+
+          <!-- Left & Right Semicircular Vehicle Groups -->
+          <div id="fleet-left-arc" class="semi-arc-layer pointer-events-none absolute inset-0 z-20"></div>
+          <div id="fleet-right-arc" class="semi-arc-layer pointer-events-none absolute inset-0 z-20"></div>
+
+          <!-- Center Bottom Spotlight HUD Panel -->
+          <div class="absolute inset-x-0 bottom-3 z-40 mx-auto w-[92%] max-w-[490px] px-2 lg:bottom-5 lg:max-w-[500px] xl:max-w-[520px]">
+            <div id="fleet-spotlight-hud" class="flex items-center justify-between gap-4 rounded-2xl border border-[#e2c896]/50 bg-[#091c17]/95 px-4 py-3 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.88)] backdrop-blur-xl lg:px-5 lg:py-3.5 transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE: VERTICAL CINEMATIC HIGHWAY BANNER + SWIPEABLE CAROUSEL -->
+      <div class="relative z-20 mt-7 px-4 md:hidden">
+        <div class="relative h-[190px] w-full overflow-hidden rounded-2xl border border-[#e2c896]/40 shadow-2xl">
+          <canvas id="fleet-highway-canvas-mobile" aria-hidden="true" class="pointer-events-none block h-full w-full"></canvas>
+          <div class="pointer-events-none absolute inset-x-0 bottom-3 flex items-center justify-between px-3.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e2c896]/40 bg-[#081a15]/90 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#e2c896]">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d95d39]"></span>Live Highway
+            </span>
+            <span id="fleet-mobile-counter" class="font-mono text-[10px] font-extrabold text-[#fffdf9]">1 / 6</span>
+          </div>
+        </div>
+        <div id="fleet-mobile-carousel" class="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2"></div>
+        <div class="mt-3 flex items-center justify-between">
+          <div id="fleet-mobile-dots" class="flex items-center gap-1.5"></div>
+          <div class="flex gap-2">
+            <button type="button" id="fleet-m-prev" aria-label="Previous vehicle" class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e2c896]/40 bg-[#0c211c] text-sm font-bold text-[#fffdf9]">←</button>
+            <button type="button" id="fleet-m-next" aria-label="Next vehicle" class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e2c896]/40 bg-[#0c211c] text-sm font-bold text-[#fffdf9]">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRICING — LIVE LOOPING ALL-6-VEHICLES SHOWCASE BACKGROUND + BOLD LARGER TYPOGRAPHY -->
+    <section id="pricing" class="relative overflow-hidden bg-[#0c211c] py-20 sm:py-24">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="./public/images/swift-dzire.jpg" alt="" class="tariff-bg-slide active" style="object-position:50% 60%;" />
+        <img src="./public/images/hyundai-aura.jpg?v=2" alt="" class="tariff-bg-slide" style="object-position:50% 56%;" />
+        <img src="./public/images/maruti-ertiga.jpg?v=2" alt="" class="tariff-bg-slide" style="object-position:50% 56%;" />
+        <img src="./public/images/innova-crysta.jpg" alt="" class="tariff-bg-slide" style="object-position:50% 55%;" />
+        <img src="./public/images/force-urbania.jpg" alt="" class="tariff-bg-slide" style="object-position:50% 55%;" />
+        <img src="./public/images/force-traveller.jpg" alt="" class="tariff-bg-slide" style="object-position:50% 58%;" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0b1f1a]/90 via-[#0c211c]/60 to-[#0b1f1a]/90"></div>
+        <div class="anim-speed-streak absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#e2c896]/15 to-transparent"></div>
+      </div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+          <div class="reveal">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-white/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#e2c896]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Tariff</span>
+            <h2 class="font-editorial mt-4 text-3xl font-bold text-[#fffdf9] drop-shadow-sm sm:text-4xl lg:text-5xl">Simple, Published Rates.</h2>
+          </div>
+          <div class="flex items-center gap-3 rounded-2xl border border-[#e2c896]/40 bg-[#0c211c]/90 px-4 py-2.5 backdrop-blur-md">
+            <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-[#d95d39]"></span>
+            <span id="tariff-now-showing" class="font-mono text-xs font-extrabold uppercase tracking-wider text-[#e2c896]">Live Showcase: Swift Dzire</span>
+            <div id="tariff-dots" class="hidden items-center gap-1 sm:flex"></div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-12">
+          <div class="reveal overflow-hidden rounded-[2rem] border border-[#e2c896]/40 bg-[#fffdf9]/95 shadow-2xl backdrop-blur-xl lg:col-span-7">
+            <div class="flex items-center justify-between bg-[#112d26] px-6 py-5 text-[#f4f1ea]">
+              <h3 class="font-editorial text-2xl font-bold sm:text-3xl">Per-KM Fares</h3>
+              <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-[#e2c896]">ALL AC</span>
+            </div>
+            <div id="per-km-rows" class="divide-y divide-[#112d26]/10"></div>
+          </div>
+
+          <div class="reveal flex flex-col rounded-[2rem] border border-[#e2c896]/40 bg-[#fffdf9]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-8 lg:col-span-5">
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-[#d95d39]/15 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#b84423] sm:text-sm">⏱ 8 Hours / 80 KM</span>
+            <h3 class="font-editorial mt-4 text-3xl font-bold text-[#0c211c] sm:text-4xl">Local Duty</h3>
+            <p class="mt-1.5 text-sm font-bold text-[#3e524c]">City meetings, family visits &amp; full-day local rides.</p>
+            <div class="mt-6 space-y-3.5">
+              <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-5 py-4 hover:border-[#d95d39] transition"><span class="text-base font-extrabold text-[#0c211c] sm:text-lg">Swift Dzire / Hyundai Aura</span><span class="font-mono text-2xl font-extrabold text-[#c84b28]">₹2,000</span></div>
+              <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-5 py-4 hover:border-[#d95d39] transition"><span class="text-base font-extrabold text-[#0c211c] sm:text-lg">Ertiga</span><span class="font-mono text-2xl font-extrabold text-[#c84b28]">₹2,500</span></div>
+              <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-5 py-4 hover:border-[#d95d39] transition"><span class="text-base font-extrabold text-[#0c211c] sm:text-lg">Innova Crysta</span><span class="font-mono text-2xl font-extrabold text-[#c84b28]">₹3,500</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AIRPORTS — REAL LIVE-MOTION MUMBAI AIRPORT TERMINAL 2 BACKGROUND -->
+    <section id="airport-transfers" class="relative overflow-hidden bg-[#0c211c] py-20 sm:py-28">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="./public/images/mumbai-airport.jpg" alt="Mumbai Airport Terminal 2 exterior canopy with live elevated roadway traffic" loading="lazy" class="anim-highway-live h-full w-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0b1d18]/90 via-[#0c211c]/60 to-[#0b1d18]/90"></div>
+        <div class="anim-speed-streak absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#e2c896]/15 to-transparent"></div>
+      </div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-white/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#e2c896]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Live Mumbai Airport Transfers</span>
+          <h2 class="font-editorial mt-4 text-3xl font-bold text-[#fffdf9] drop-shadow-sm sm:text-4xl lg:text-5xl">Mumbai Airport &amp; Surat Airport.</h2>
+          <p class="mt-3 text-sm font-semibold text-[#e8efe9] sm:text-base">Same fixed fare both ways — <strong>Pickup &amp; Drop</strong> between <strong>Silvassa / Vapi</strong> and both airports.</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <!-- Mumbai Airport Card -->
+          <div class="reveal rounded-[2rem] border border-[#e2c896]/40 bg-[#fffdf9]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-7">
+            <div class="rounded-2xl border border-[#e2c896]/40 bg-[#0c211c]/90 p-4 text-[#fffdf9] sm:p-5">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div><p class="font-editorial text-base font-bold leading-tight sm:text-lg">Silvassa / Vapi</p><p class="mt-0.5 text-[10px] font-bold uppercase tracking-widest text-[#e2c896]">Pickup / Drop</p></div>
+                <div class="relative flex-1 px-1 sm:px-3">
+                  <svg viewBox="0 0 220 56" class="h-14 w-full overflow-visible" fill="none">
+                    <path d="M 8 22 Q 110 2 212 22" stroke="#e2c896" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path d="M 204 17 L 213 22 L 204 27" stroke="#e2c896" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle r="4.2" fill="#e2c896" stroke="#0c211c" stroke-width="1.4" class="route-dot-fwd"/>
+                    <path d="M 212 34 Q 110 54 8 34" stroke="#d95d39" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path d="M 16 29 L 7 34 L 16 39" stroke="#d95d39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle r="4.2" fill="#d95d39" stroke="#fffdf9" stroke-width="1.2" class="route-dot-rev"/>
+                    <circle cx="8" cy="28" r="4.5" fill="#fffdf9"/><circle cx="212" cy="28" r="4.5" fill="#fffdf9"/>
+                  </svg>
+                  <div class="-mt-1 flex justify-center"><span class="rounded-full border border-[#e2c896]/40 bg-[#14372e] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#e2c896]">⇄ Same Fare Both Ways</span></div>
+                </div>
+                <div class="sm:text-right"><p class="font-editorial text-base font-bold leading-tight text-[#e2c896] sm:text-lg">Mumbai Airport</p><p class="mt-0.5 text-[10px] font-bold uppercase tracking-widest text-[#d95d39]">Pickup / Drop</p></div>
+              </div>
+            </div>
+            <h3 class="font-editorial mt-5 text-2xl font-bold text-[#0c211c]">Silvassa / Vapi ↔ Mumbai Airport</h3>
+            <p class="mt-1 text-xs font-extrabold uppercase tracking-widest text-[#184237]">Same Fixed Fare — Pickup &amp; Drop</p>
+            <div class="mt-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Swift Dzire / Hyundai Aura</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹2,500</span><a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Mumbai Airport','Fixed fare: Silvassa / Vapi ↔ Mumbai Airport (Swift Dzire / Hyundai Aura – ₹2,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Ertiga</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹3,500</span><a href="#home" onclick="presetAirport('maruti-ertiga','Silvassa / Vapi','Mumbai Airport','Fixed fare: Silvassa / Vapi ↔ Mumbai Airport (Ertiga – ₹3,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Innova Crysta</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹6,500</span><a href="#home" onclick="presetAirport('innova-crysta','Silvassa / Vapi','Mumbai Airport','Fixed fare: Silvassa / Vapi ↔ Mumbai Airport (Innova Crysta – ₹6,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+            </div>
+            <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Mumbai Airport','Airport Drop: Silvassa / Vapi to Mumbai Airport (toll & driver charges included)')" class="flex items-center justify-center rounded-xl bg-[#112d26] px-3 py-2.5 text-xs font-bold text-[#f4f1ea]">Drop to Mumbai Airport</a>
+              <a href="#home" onclick="presetAirport('swift-dzire','Mumbai Airport','Silvassa / Vapi','Airport Pickup: Mumbai Airport to Silvassa / Vapi (parking charges extra)')" class="flex items-center justify-center rounded-xl border border-[#112d26]/20 bg-white px-3 py-2.5 text-xs font-bold text-[#112d26]">Pickup from Mumbai Airport</a>
+            </div>
+          </div>
+
+          <!-- Surat Airport Card -->
+          <div class="reveal rounded-[2rem] border border-[#e2c896]/40 bg-[#fffdf9]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-7">
+            <div class="rounded-2xl border border-[#e2c896]/40 bg-[#0c211c]/90 p-4 text-[#fffdf9] sm:p-5">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div><p class="font-editorial text-base font-bold leading-tight sm:text-lg">Silvassa / Vapi</p><p class="mt-0.5 text-[10px] font-bold uppercase tracking-widest text-[#e2c896]">Pickup / Drop</p></div>
+                <div class="relative flex-1 px-1 sm:px-3">
+                  <svg viewBox="0 0 220 56" class="h-14 w-full overflow-visible" fill="none">
+                    <path d="M 8 22 Q 110 2 212 22" stroke="#e2c896" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path d="M 204 17 L 213 22 L 204 27" stroke="#e2c896" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle r="4.2" fill="#e2c896" stroke="#0c211c" stroke-width="1.4" class="route-dot-fwd" style="animation-delay:-.7s;"/>
+                    <path d="M 212 34 Q 110 54 8 34" stroke="#d95d39" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path d="M 16 29 L 7 34 L 16 39" stroke="#d95d39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle r="4.2" fill="#d95d39" stroke="#fffdf9" stroke-width="1.2" class="route-dot-rev" style="animation-delay:-2.1s;"/>
+                    <circle cx="8" cy="28" r="4.5" fill="#fffdf9"/><circle cx="212" cy="28" r="4.5" fill="#fffdf9"/>
+                  </svg>
+                  <div class="-mt-1 flex justify-center"><span class="rounded-full border border-[#e2c896]/40 bg-[#14372e] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#e2c896]">⇄ Same Fare Both Ways</span></div>
+                </div>
+                <div class="sm:text-right"><p class="font-editorial text-base font-bold leading-tight text-[#e2c896] sm:text-lg">Surat Airport</p><p class="mt-0.5 text-[10px] font-bold uppercase tracking-widest text-[#d95d39]">Pickup / Drop</p></div>
+              </div>
+            </div>
+            <h3 class="font-editorial mt-5 text-2xl font-bold text-[#0c211c]">Silvassa / Vapi ↔ Surat Airport</h3>
+            <p class="mt-1 text-xs font-extrabold uppercase tracking-widest text-[#184237]">Same Fixed Fare — Pickup &amp; Drop</p>
+            <div class="mt-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Swift Dzire / Hyundai Aura</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹2,500</span><a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Surat Airport','Fixed fare: Silvassa / Vapi ↔ Surat Airport (Swift Dzire / Hyundai Aura – ₹2,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Ertiga</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹3,500</span><a href="#home" onclick="presetAirport('maruti-ertiga','Silvassa / Vapi','Surat Airport','Fixed fare: Silvassa / Vapi ↔ Surat Airport (Ertiga – ₹3,500 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] px-4 py-3.5"><span class="text-sm font-extrabold text-[#0c211c]">Innova Crysta</span><div class="ml-auto flex items-center gap-3"><span class="font-mono text-base font-extrabold text-[#0c211c]">₹6,000</span><a href="#home" onclick="presetAirport('innova-crysta','Silvassa / Vapi','Surat Airport','Fixed fare: Silvassa / Vapi ↔ Surat Airport (Innova Crysta – ₹6,000 same rate both ways)')" class="rounded-xl bg-[#d95d39] px-3.5 py-2 text-xs font-extrabold text-white">Book ↗</a></div></div>
+            </div>
+            <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <a href="#home" onclick="presetAirport('swift-dzire','Silvassa / Vapi','Surat Airport','Airport Drop: Silvassa / Vapi to Surat Airport (toll & driver charges included)')" class="flex items-center justify-center rounded-xl bg-[#112d26] px-3 py-2.5 text-xs font-bold text-[#f4f1ea]">Drop to Surat Airport</a>
+              <a href="#home" onclick="presetAirport('swift-dzire','Surat Airport','Silvassa / Vapi','Airport Pickup: Surat Airport to Silvassa / Vapi (parking charges extra)')" class="flex items-center justify-center rounded-xl border border-[#112d26]/20 bg-white px-3 py-2.5 text-xs font-bold text-[#112d26]">Pickup from Surat Airport</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 text-xs">
+          <div class="rounded-2xl border border-[#e2c896]/40 bg-[#0c211c]/90 px-4 py-3.5 font-bold text-[#fffdf9] backdrop-blur-md">✓ <strong>Airport Drop: Toll &amp; driver charges included.</strong></div>
+          <div class="rounded-2xl border border-[#d95d39]/60 bg-[#0c211c]/90 px-4 py-3.5 font-bold text-[#fffdf9] backdrop-blur-md">! <strong>Airport Pickup: Parking charges are extra.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHY US -->
+    <section id="why-us" class="bg-[#f4f1ea] py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#112d26]/15 bg-[#fffdf9] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#184237]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Why Choose Us</span>
+          <h2 class="font-editorial mt-4 text-3xl font-bold text-[#0c211c] sm:text-4xl lg:text-5xl">Why Travel with Vishal?</h2>
+          <p class="mt-3 text-sm font-medium leading-relaxed text-[#3f554e] sm:text-base">Every trip is planned around your comfort, safety, and schedule—with clear rates before you ride.</p>
+        </div>
+        <div id="why-grid" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 8. SERVICES — LIVE REPEATING OUTSTATION & SERVICE PHOTO SERIES -->
+    <section id="services" class="relative overflow-hidden bg-[#0c211c] py-20 sm:py-24">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="./public/images/dest-somnath.jpg" alt="" class="service-bg-slide active" />
+        <img src="./public/images/dest-salangpur.jpg" alt="" class="service-bg-slide" />
+        <img src="./public/images/dest-wedding.jpg" alt="" class="service-bg-slide" />
+        <img src="./public/images/dest-corporate.jpg" alt="" class="service-bg-slide" />
+        <img src="./public/images/dest-family.jpg" alt="" class="service-bg-slide" />
+        <img src="./public/images/mumbai-airport.jpg" alt="" class="service-bg-slide" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0b1f1a]/90 via-[#0c211c]/60 to-[#0b1f1a]/90"></div>
+        <div class="anim-speed-streak absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#e2c896]/15 to-transparent"></div>
+      </div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-[#0c211c]/90 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#e2c896] backdrop-blur-md">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Services &amp; Destinations
+            </span>
+            <h2 class="font-editorial mt-4 text-3xl font-bold text-[#fffdf9] drop-shadow-sm sm:text-4xl lg:text-5xl">Where Can We Take You?</h2>
+          </div>
+          <div class="flex items-center gap-3 rounded-2xl border border-[#e2c896]/40 bg-[#0c211c]/90 px-4 py-2.5 backdrop-blur-md">
+            <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-[#d95d39]"></span>
+            <span id="service-now-showing" class="font-mono text-xs font-extrabold uppercase tracking-wider text-[#e2c896]">Somnath Mandir, Gujarat</span>
+            <div id="service-dots" class="hidden items-center gap-1 sm:flex" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div id="services-grid" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 9. TESTIMONIALS -->
+    <section id="testimonials" class="bg-[#f4f1ea] py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#112d26]/15 bg-[#fffdf9] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#184237]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Testimonials</span>
+        <h2 class="font-editorial mt-4 text-3xl font-bold text-[#0c211c] sm:text-4xl lg:text-5xl">What Our Clients Say.</h2>
+        <div class="ivory-card mt-8 rounded-3xl p-7 text-left sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-9">
+          <div>
+            <div id="test-stars" class="flex items-center gap-1" aria-label="5 out of 5 stars"></div>
+            <h3 id="test-title" class="font-editorial mt-3 text-xl font-semibold leading-snug text-[#0c211c] sm:text-2xl"></h3>
+            <p id="test-body" class="mt-3 text-sm font-bold text-[#d95d39]"></p>
+          </div>
+          <a href="https://wa.me/919924290217?text=Hello%20Travel%20with%20Vishal%2C%20I%20would%20like%20to%20share%20my%20feedback." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex shrink-0 rounded-xl bg-[#112d26] px-4 py-2.5 text-xs font-bold text-[#f4f1ea] hover:bg-[#d95d39] transition sm:mt-0">Share Review</a>
+        </div>
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <button id="test-prev" aria-label="Previous review" class="h-9 w-9 rounded-xl border border-[#112d26]/15 bg-[#fffdf9] hover:border-[#d95d39]">←</button>
+          <div id="test-dots" class="flex items-center gap-1.5"></div>
+          <button id="test-next" aria-label="Next review" class="h-9 w-9 rounded-xl border border-[#112d26]/15 bg-[#fffdf9] hover:border-[#d95d39]">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section id="faq" class="bg-[#ebe5d8] py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center"><span class="inline-flex items-center gap-2 rounded-full border border-[#112d26]/15 bg-[#fffdf9] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#184237]"><span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>FAQ</span><h2 class="font-editorial mt-4 text-3xl font-semibold sm:text-4xl">Quick Answers.</h2></div>
+        <div id="faq-list" class="mt-9 space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT -->
+    <section id="contact" class="bg-[#f4f1ea] py-14">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center lg:flex-row lg:px-8 lg:text-left">
+        <div>
+          <p class="font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#d95d39]">WhatsApp &amp; Calling</p>
+          <div class="mt-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <a href="tel:+919016601504" class="font-editorial text-2xl font-bold text-[#0c211c] hover:text-[#d95d39]">+91 90166 01504</a>
+            <span class="hidden text-[#c29b57] sm:inline">•</span>
+            <a href="tel:+919924290217" class="font-editorial text-2xl font-bold text-[#0c211c] hover:text-[#d95d39]">+91 99242 90217</a>
+          </div>
+          <p class="mt-1 text-xs font-bold text-[#3e524c]">WhatsApp: +91 99242 90217 &nbsp;|&nbsp; Call: +91 90166 01504 &amp; +91 99242 90217</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5 lg:justify-end">
+          <a href="tel:+919016601504" class="rounded-xl border border-[#112d26]/20 bg-[#fffdf9] px-4 py-3 text-xs font-extrabold text-[#112d26] hover:border-[#d95d39]">Call +91 90166 01504</a>
+          <a href="tel:+919924290217" class="rounded-xl border border-[#112d26]/20 bg-[#fffdf9] px-4 py-3 text-xs font-extrabold text-[#112d26] hover:border-[#d95d39]">Call +91 99242 90217</a>
+          <a href="https://wa.me/919924290217" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-[#d95d39] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#b84423]">WhatsApp Enquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0d251f] py-10 pb-24 text-[#dce5e1] sm:pb-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs font-semibold sm:flex-row sm:px-6 lg:px-8">
+      <p>© <span id="year"></span> Travel with Vishal • WhatsApp: +91 99242 90217 • Call: +91 90166 01504 / +91 99242 90217</p>
+      <p>Airport pickup parking extra • Drop includes toll &amp; driver</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP (appears on scroll) -->
+  <div id="float-wa" class="fixed bottom-5 right-5 z-40 hidden items-center gap-3 sm:bottom-7 sm:right-7">
+    <span class="hidden rounded-full border border-[#c29b57]/40 bg-[#112d26] px-3.5 py-2 text-xs font-semibold text-[#e2c896] shadow-lg md:inline-flex">WhatsApp Enquiry</span>
+    <a href="https://wa.me/919924290217" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#fffdf9] bg-[#d95d39] text-xl text-white shadow-xl sm:h-14 sm:w-14">💬</a>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" aria-label="Back to top" class="fixed bottom-[86px] right-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-[#112d26]/15 bg-[#fffdf9] shadow-lg sm:bottom-7 sm:left-7 sm:right-auto sm:h-12 sm:w-12">
+    <svg class="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="rgba(17,45,38,0.12)" stroke-width="2.5"/><circle id="btt-ring" cx="24" cy="24" r="21" fill="none" stroke="#d95d39" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132"/></svg>
+    <span class="relative text-sm font-bold">↑</span>
+  </button>
+
+  <!-- WHATSAPP MODAL -->
+  <div id="wa-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-[#0c211c]/65 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-[#c29b57]/40 bg-[#fffdf9] p-6 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div><h3 class="font-editorial text-xl font-semibold text-[#112d26]">WhatsApp Enquiry Ready</h3><p class="font-mono text-[11px] text-[#4f645d]">+91 99242 90217</p></div>
+        <button id="modal-close" class="h-8 w-8 rounded-xl border border-[#112d26]/15">✕</button>
+      </div>
+      <pre id="modal-msg" class="mt-4 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-[#112d26]/10 bg-[#f4f1ea] p-4 font-mono text-xs text-[#112d26]"></pre>
+      <p class="mt-3 text-xs text-[#4f645d]">Enquiry only—confirmed once Travel with Vishal replies on WhatsApp.</p>
+      <p id="modal-db-status" class="mt-1.5 hidden font-mono text-[11px] font-semibold text-[#184237]"></p>
+      <div class="mt-5 flex gap-2.5">
+        <button id="copy-msg" class="flex-1 rounded-xl border border-[#112d26]/20 py-3 text-xs font-bold">Copy</button>
+        <a id="wa-direct-link" href="https://wa.me/919924290217" target="_blank" rel="noopener noreferrer" class="flex flex-1 items-center justify-center rounded-xl bg-[#d95d39] py-3 text-xs font-bold text-white">Open WhatsApp ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUM = '919924290217';
+    const SUPABASE_URL = 'https://zfcqcnnbzxqaejjjmyzt.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_l0ZAqSRU6t3Dc4TdhOsIxQ_bqdY1p2g';
+    const sbHeaders = extra => Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, extra || {});
+    const FLEET = [
+      { id: 'swift-dzire', name: 'Swift Dzire', cat: 'sedan', catLabel: 'Sedan', seat: 4, rate: 11, img: './public/images/swift-dzire.jpg', fit: 'cover', pos: '50% 60%', tpos: '50% 60%', group: 'sedan' },
+      { id: 'hyundai-aura', name: 'Hyundai Aura', cat: 'sedan', catLabel: 'Sedan', seat: 4, rate: 12, img: './public/images/hyundai-aura.jpg?v=2', fit: 'cover', pos: '50% 56%', tpos: '50% 56%', group: 'sedan' },
+      { id: 'maruti-ertiga', name: 'Ertiga', cat: 'mpv', catLabel: 'MPV', seat: 6, rate: 13, img: './public/images/maruti-ertiga.jpg?v=2', fit: 'cover', pos: '50% 56%', tpos: '50% 56%', group: 'ertiga', pop: true },
+      { id: 'innova-crysta', name: 'Innova Crysta', cat: 'mpv', catLabel: 'Luxury MPV', seat: 6, rate: 20, img: './public/images/innova-crysta.jpg', fit: 'cover', pos: '50% 55%', tpos: '50% 55%', group: 'crysta', pop: true },
+      { id: 'force-urbania', name: 'Urbania', cat: 'van', catLabel: 'Executive Van', seat: 17, rate: 35, img: './public/images/force-urbania.jpg', fit: 'cover', pos: '50% 55%', tpos: '50% 55%', group: null, pop: true },
+      { id: 'force-traveller', name: 'Tempo Traveller', cat: 'van', catLabel: '17-Seater', seat: 17, rate: 30, img: './public/images/force-traveller.jpg', fit: 'cover', pos: '50% 58%', tpos: '50% 58%', group: null },
+    ];
+    const WHY = [
+      ['Comfortable AC Vehicles','Every sedan, MPV, and 17-seater van is fully air-conditioned and kept clean for relaxed city and highway travel.','❄'],
+      ['Experienced Drivers','Courteous drivers familiar with Silvassa, Vapi, outstation highways, and both Mumbai and Surat Airport terminals.','🛡'],
+      ['Transparent Pricing','Upfront per-kilometre rates and fixed airport fares with clear notes on tolls, parking, and driver charges.','🧾'],
+      ['Reliable Pickup & Drop','Punctual door-to-door service planned carefully around your flight timings and travel schedule.','⏱'],
+      ['Easy WhatsApp Booking','Send your trip details directly to WhatsApp (+91 99242 90217) or call +91 90166 01504 / +91 99242 90217.','💬'],
+      ['Customer-Focused Service','Personal attention for solo airport runs, family vacations, corporate trips, and wedding group travel.','✦'],
+    ];
+    const SERVICES = [
+      ['Local City Rides', false, 'building'],
+      ['Outstation Trips', true, 'compass'],
+      ['One-Way Taxi', false, 'arrow'],
+      ['Round-Trip Taxi', false, 'repeat'],
+      ['Airport Pickup & Drop', true, 'plane'],
+      ['Family Trips', false, 'users'],
+      ['Corporate Travel', false, 'briefcase'],
+      ['Wedding & Events', false, 'sparkles'],
+      ['Group Travel (17 Seats)', true, 'bus'],
+    ];
+    const SERVICE_ICONS = {
+      building: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>',
+      compass: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      arrow: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+      repeat: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+      plane: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+      users: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      briefcase: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+      sparkles: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"/></svg>',
+      bus: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>',
+    };
+    const DEST_SERIES = [
+      'Somnath Mandir, Gujarat',
+      'Salangpur Hanumanji Temple',
+      'Wedding & Event Venues',
+      'Corporate Travel',
+      'Family Outstation Trips',
+      'Mumbai Airport Transfers',
+    ];
+    const FAQS = [
+      ['How does booking work?','Use the Reserve Your Ride ticket at the top. Submitting opens WhatsApp (+91 99242 90217) with your formatted trip details. You can also call +91 90166 01504 or +91 99242 90217.'],
+      ['What is included in airport fares?','Airport drop fares include toll and driver charges. Airport pickup parking charges are extra.'],
+      ['What is the Local Duty 8h / 80km rate?','₹2,000 for Swift Dzire / Hyundai Aura, ₹2,500 for Ertiga, and ₹3,500 for Innova Crysta.'],
+      ['Are bookings auto-confirmed?','No. Confirmation happens only after Travel with Vishal replies on WhatsApp.'],
+    ];
+    const SLIDES = [
+      { rating: 5, name: 'Rahul Mehta', city: 'Mumbai', quote: '“Excellent service! The car was clean and comfortable, and the driver was very professional. Pickup was perfectly on time. Highly recommended!”' },
+      { rating: 5, name: 'Priya Shah', city: 'Surat', quote: '“Had a wonderful experience with Travel with Vishal! Affordable fares, smooth journey and great hospitality. Will definitely book again!”' },
+    ];
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    window.addEventListener('load', () => {
+      setTimeout(() => { const p = document.getElementById('preloader'); p.style.transform = 'translateY(-100%)'; document.body.classList.add('hero-ready'); setTimeout(() => p.remove(), 700); }, 850);
+    });
+
+    const LEFT_ARC_SLOTS = [
+      { top: '2.5%', posClass: 'left-[3%] lg:left-[7%] xl:left-[9%]', ry: 16, rz: -2, dscale: 0.95, fdelay: '0s', fdur: '5.1s' },
+      { top: '33%', posClass: 'left-[1%] lg:left-[1.5%] xl:left-[2.5%]', ry: 10, rz: 0, dscale: 1, fdelay: '1.2s', fdur: '5.7s' },
+      { top: '63.5%', posClass: 'left-[3%] lg:left-[7%] xl:left-[9%]', ry: 15, rz: 1.8, dscale: 0.97, fdelay: '2.3s', fdur: '6.3s' },
+    ];
+    const RIGHT_ARC_SLOTS = [
+      { top: '2.5%', posClass: 'right-[3%] lg:right-[7%] xl:right-[9%]', ry: -16, rz: 2, dscale: 0.95, fdelay: '0.7s', fdur: '5.3s' },
+      { top: '33%', posClass: 'right-[1%] lg:right-[1.5%] xl:right-[2.5%]', ry: -10, rz: 0, dscale: 1, fdelay: '1.8s', fdur: '5.9s' },
+      { top: '63.5%', posClass: 'right-[3%] lg:right-[7%] xl:right-[9%]', ry: -15, rz: -1.8, dscale: 0.97, fdelay: '2.9s', fdur: '6.5s' },
+    ];
+    let fleetCat = 'all';
+    let fleetActiveId = FLEET[0].id;
+    let fleetHoverId = null;
+    let fleetMobileIdx = 0;
+
+    function bookFleetVehicle(id) {
+      selectVehicle(id);
+      const hero = document.getElementById('home');
+      if (hero) hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    window.bookFleetVehicle = bookFleetVehicle;
+
+    function podHtml(v, slot, idx) {
+      return `
+        <div style="top:${slot.top};" data-vid="${v.id}" class="semi-pod-anchor pointer-events-auto absolute ${slot.posClass} z-20 w-[198px] lg:w-[244px] xl:w-[292px]">
+          <div class="semi-float semi-pod-wrap" style="--fdelay:${slot.fdelay};--fdur:${slot.fdur};">
+            <div role="button" tabindex="0" data-pod-id="${v.id}" aria-label="${v.name}, ${v.seat} Seater AC, ₹${v.rate}/km"
+                 style="--ry:${slot.ry}deg;--rz:${slot.rz}deg;--dscale:${slot.dscale};"
+                 class="semi-pod group relative cursor-pointer overflow-hidden rounded-2xl backdrop-blur-xl">
+              <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#061511]">
+                <img src="${v.img}" alt="${v.name}" loading="lazy" style="object-position:${v.pos};" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081a15]/80 via-transparent to-[#081a15]/30"></div>
+                <span class="absolute left-2 top-2 rounded-full border border-[#e2c896]/50 bg-[#091c17]/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#e2c896]">${v.catLabel}</span>
+                ${v.pop ? '<span class="absolute right-2 top-2 rounded-full bg-[#d95d39] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">Popular</span>' : ''}
+                <div class="pod-overlay absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[#061511]/95 via-[#061511]/80 to-transparent px-2.5 pb-2 pt-5">
+                  <span class="text-[10px] font-bold text-[#dce5e1]">${v.seat}S • Full AC</span>
+                  <button type="button" onclick="event.stopPropagation(); bookFleetVehicle('${v.id}');" class="btn-sheen inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#d95d39] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-[#c54d2b]">Book ↗</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-3 py-2">
+                <p class="truncate font-editorial text-sm font-bold text-[#fffdf9] lg:text-[15px]"><span class="mr-1.5 font-mono text-[10px] font-bold text-[#e2c896]">0${idx + 1}</span>${v.name}</p>
+                <span class="font-mono shrink-0 text-xs font-extrabold text-[#e2c896] lg:text-[13px]">₹${v.rate}/km</span>
+              </div>
+            </div>
+            <div aria-hidden="true" data-shadow-id="${v.id}" class="mx-auto mt-1.5 h-2.5 w-4/5 rounded-full bg-black/70 opacity-75 blur-md transition-opacity duration-300"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateFleetStates() {
+      const spotId = fleetHoverId || fleetActiveId;
+      document.querySelectorAll('.semi-pod').forEach(pod => {
+        const id = pod.dataset.podId;
+        const v = FLEET.find(x => x.id === id);
+        const matched = fleetCat === 'all' || (v && v.cat === fleetCat);
+        const isSpot = matched && id === spotId;
+        pod.classList.toggle('is-dim', !matched);
+        pod.classList.toggle('is-spot', isSpot);
+        const anchor = pod.closest('.semi-pod-anchor');
+        if (anchor) {
+          anchor.style.zIndex = isSpot ? '35' : matched ? '20' : '10';
+        }
+        const sh = document.querySelector(`[data-shadow-id="${id}"]`);
+        if (sh) sh.style.opacity = matched ? '0.8' : '0.15';
+      });
+      const sv = FLEET.find(x => x.id === spotId) || FLEET[0];
+      const hud = document.getElementById('fleet-spotlight-hud');
+      if (hud && sv) {
+        hud.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[#d95d39]"></span>
+              <span class="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#e2c896]">${sv.catLabel}</span>
+              <span class="text-[10px] font-bold text-[#dce5e1]">• ${sv.seat} Seater AC</span>
+            </div>
+            <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0">
+              <h3 class="whitespace-nowrap font-editorial text-xl font-bold text-[#fffdf9] lg:text-[1.42rem]">${sv.name}</h3>
+              <span class="font-mono text-base font-extrabold text-[#e2c896] lg:text-lg">₹${sv.rate}/km</span>
+            </div>
+          </div>
+          <button type="button" onclick="bookFleetVehicle('${sv.id}')" class="btn-sheen inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#d95d39] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:bg-[#c54d2b]">Book This Vehicle ↗</button>
+        `;
+      }
+    }
+
+    function renderMobileFleetCarousel() {
+      const items = fleetCat === 'all' ? FLEET : FLEET.filter(v => v.cat === fleetCat);
+      const track = document.getElementById('fleet-mobile-carousel');
+      const dots = document.getElementById('fleet-mobile-dots');
+      const counter = document.getElementById('fleet-mobile-counter');
+      if (!track) return;
+      fleetMobileIdx = Math.min(fleetMobileIdx, Math.max(0, items.length - 1));
+      track.innerHTML = items.map((v, i) => `
+        <article class="w-[84vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-3xl border border-[#e2c896]/40 bg-[#0c241d]/95 shadow-2xl backdrop-blur-md">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#061511]">
+            <img src="${v.img}" alt="${v.name}" loading="lazy" style="object-position:${v.pos};" class="h-full w-full object-cover" />
+            <span class="absolute left-3 top-3 rounded-full border border-[#e2c896]/50 bg-[#081a15]/90 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e2c896]">${v.catLabel}</span>
+            ${v.pop ? '<span class="absolute right-3 top-3 rounded-full bg-[#d95d39] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Popular</span>' : ''}
+            <span class="font-mono absolute bottom-3 right-3 rounded-xl border border-[#e2c896]/50 bg-[#081a15]/90 px-3 py-1 text-sm font-extrabold text-[#fffdf9]">₹${v.rate}<span class="ml-0.5 text-[11px] font-bold text-[#e2c896]">/km</span></span>
+          </div>
+          <div class="p-5">
+            <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#e2c896]">0${i + 1} / AIR-CONDITIONED</p>
+            <h3 class="font-editorial mt-1 text-2xl font-bold text-[#fffdf9]">${v.name}</h3>
+            <div class="mt-3 flex items-center gap-2 text-xs font-bold text-[#dce5e1]">
+              <span class="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5">${v.seat} Seater</span>
+              <span class="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5">Full AC</span>
+            </div>
+            <button type="button" onclick="bookFleetVehicle('${v.id}')" class="btn-sheen mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#d95d39] py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-lg">Book This Vehicle ↗</button>
+          </div>
+        </article>
+      `).join('');
+      const syncDots = () => {
+        if (counter) counter.textContent = `${fleetMobileIdx + 1} / ${items.length}`;
+        if (dots) dots.innerHTML = items.map((v, i) => `<button type="button" aria-label="View ${v.name}" onclick="scrollMobileFleet(${i})" class="h-2 rounded-full transition-all duration-300 ${i === fleetMobileIdx ? 'w-6 bg-[#e2c896]' : 'w-2 bg-white/30'}"></button>`).join('');
+      };
+      syncDots();
+      window.scrollMobileFleet = i => {
+        fleetMobileIdx = Math.max(0, Math.min(items.length - 1, i));
+        const child = track.children[fleetMobileIdx];
+        if (child) track.scrollTo({ left: child.offsetLeft - (track.clientWidth - child.clientWidth) / 2, behavior: 'smooth' });
+        syncDots();
+      };
+      track.onscroll = () => {
+        const cardW = track.clientWidth * 0.84;
+        if (cardW > 0) {
+          const next = Math.round(track.scrollLeft / cardW);
+          if (next >= 0 && next < items.length && next !== fleetMobileIdx) {
+            fleetMobileIdx = next;
+            syncDots();
+          }
+        }
+      };
+      const pBtn = document.getElementById('fleet-m-prev');
+      const nBtn = document.getElementById('fleet-m-next');
+      if (pBtn) pBtn.onclick = () => window.scrollMobileFleet(fleetMobileIdx - 1);
+      if (nBtn) nBtn.onclick = () => window.scrollMobileFleet(fleetMobileIdx + 1);
+    }
+
+    function initSemicircularFleet() {
+      const leftArc = document.getElementById('fleet-left-arc');
+      const rightArc = document.getElementById('fleet-right-arc');
+      if (leftArc && rightArc) {
+        leftArc.innerHTML = FLEET.slice(0, 3).map((v, i) => podHtml(v, LEFT_ARC_SLOTS[i], i)).join('');
+        rightArc.innerHTML = FLEET.slice(3, 6).map((v, i) => podHtml(v, RIGHT_ARC_SLOTS[i], i + 3)).join('');
+        document.querySelectorAll('.semi-pod').forEach(pod => {
+          const id = pod.dataset.podId;
+          pod.addEventListener('mouseenter', () => { if (!pod.classList.contains('is-dim')) { fleetHoverId = id; updateFleetStates(); } });
+          pod.addEventListener('mouseleave', () => { fleetHoverId = null; updateFleetStates(); });
+          pod.addEventListener('click', () => { if (!pod.classList.contains('is-dim')) { fleetActiveId = id; updateFleetStates(); } });
+          pod.addEventListener('keydown', e => { if (!pod.classList.contains('is-dim') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fleetActiveId = id; updateFleetStates(); } });
+        });
+      }
+      updateFleetStates();
+      renderMobileFleetCarousel();
+    }
+
+    function setFleetFilter(cat) {
+      fleetCat = cat;
+      const matching = cat === 'all' ? FLEET : FLEET.filter(v => v.cat === cat);
+      if (matching.length) { fleetActiveId = matching[0].id; fleetHoverId = null; fleetMobileIdx = 0; }
+      updateFleetStates();
+      renderMobileFleetCarousel();
+      const track = document.getElementById('fleet-mobile-carousel');
+      if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+    initSemicircularFleet();
+
+    // True 3D Perspective Highway Canvas Engine (powers desktop & mobile)
+    const fleetSpeedBoost = { val: 0 };
+    (function initHighwayParallax() {
+      const sec = document.getElementById('fleet');
+      const lArc = document.getElementById('fleet-left-arc');
+      const rArc = document.getElementById('fleet-right-arc');
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const dy = Math.abs(window.scrollY - lastY);
+        lastY = window.scrollY;
+        fleetSpeedBoost.val = Math.min(1, fleetSpeedBoost.val + dy / 95);
+        if (sec && lArc && rArc) {
+          const r = sec.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          const prog = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+          const spreadX = Math.abs(prog - 0.5) * 32;
+          const shiftY = (0.5 - prog) * 18;
+          lArc.style.transform = `translate3d(${-spreadX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
+          rArc.style.transform = `translate3d(${spreadX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
+        }
+      }, { passive: true });
+      const decay = () => { fleetSpeedBoost.val = Math.max(0, fleetSpeedBoost.val * 0.92); requestAnimationFrame(decay); };
+      requestAnimationFrame(decay);
+    })();
+
+    function startHighwayCanvas(canvasId, compact) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, roadOffset = 0, lastTime = performance.now();
+      const vehicles = [
+        { lane: -2, z: 0.14, speed: 0.19, kind: 'sedan', hv: 0, sp: 0.4 },
+        { lane: -1, z: 0.48, speed: 0.24, kind: 'mpv', hv: 1, sp: 1.9 },
+        { lane: -2, z: 0.88, speed: 0.21, kind: 'van', hv: 2, sp: 3.1 },
+        { lane: 1, z: 0.18, speed: 0.21, kind: 'mpv', hv: 1, sp: 0.9 },
+        { lane: 2, z: 0.54, speed: 0.17, kind: 'sedan', hv: 0, sp: 2.3 },
+        { lane: 1, z: 0.92, speed: 0.23, kind: 'sedan', hv: 2, sp: 4.0 },
+        { lane: 2, z: 1.18, speed: 0.18, kind: 'van', hv: 0, sp: 5.2 },
+      ];
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      if (window.ResizeObserver) { const ro = new ResizeObserver(resize); ro.observe(canvas); }
+      window.addEventListener('resize', resize);
+
+      const proj = zNorm => {
+        const horizonY = compact ? height * 0.25 : height * 0.22;
+        const p = Math.pow(Math.max(0.001, zNorm), 1.85);
+        const y = horizonY + (height - horizonY) * p;
+        const maxW = compact ? Math.min(width * 0.96, 560) : Math.min(width * 0.56, 700);
+        const minW = compact ? Math.max(width * 0.08, 30) : Math.max(width * 0.045, 42);
+        return { y, roadW: minW + (maxW - minW) * p, scale: 0.08 + 1.05 * p, p, horizonY };
+      };
+      const rr = (x, y, w, h, r) => {
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+        else ctx.rect(x, y, w, h);
+      };
+      const drawV = (v, cx, t) => {
+        const { y, roadW, scale, p } = proj(v.z);
+        if (p > 1.28 || p < 0.008) return;
+        const lMap = { '-2': -0.355, '-1': -0.145, '1': 0.145, '2': 0.355 };
+        const x = cx + (lMap[v.lane] + Math.sin(t * 0.9 + v.sp) * 0.008) * roadW;
+        const inc = v.lane < 0;
+        const alpha = Math.min(1, Math.max(0, (v.z - 0.03) * 4.5)) * (v.z > 1.15 ? Math.max(0, (1.35 - v.z) / 0.2) : 1);
+        if (alpha <= 0.02) return;
+        const vw = (v.kind === 'van' ? 70 : v.kind === 'mpv' ? 62 : 56) * scale;
+        const vh = (v.kind === 'van' ? 62 : v.kind === 'mpv' ? 43 : 32) * scale;
+        const ww = vw * 0.17, wh = vh * 0.22;
+        ctx.save(); ctx.globalAlpha = alpha;
+        // Volumetric headlights / crimson tarmac reflections
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        if (inc) {
+          const bl = vh * 3.1 + 42 * p, sp = vw * 0.78;
+          const g = ctx.createLinearGradient(x, y - vh * 0.1, x, y + bl);
+          g.addColorStop(0, 'rgba(255,244,212,0.56)'); g.addColorStop(0.35, 'rgba(240,214,152,0.19)'); g.addColorStop(1, 'rgba(240,214,152,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.moveTo(x - vw * 0.42, y - vh * 0.08); ctx.lineTo(x + vw * 0.42, y - vh * 0.08); ctx.lineTo(x + vw * 0.42 + sp, y + bl); ctx.lineTo(x - vw * 0.42 - sp, y + bl); ctx.closePath(); ctx.fill();
+        } else {
+          const tl = vh * 2.2 + 26 * p;
+          const g = ctx.createLinearGradient(x, y, x, y + tl);
+          g.addColorStop(0, 'rgba(235,64,48,0.44)'); g.addColorStop(0.45, 'rgba(217,93,57,0.16)'); g.addColorStop(1, 'rgba(217,93,57,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.moveTo(x - vw * 0.45, y); ctx.lineTo(x + vw * 0.45, y); ctx.lineTo(x + vw * 0.78, y + tl); ctx.lineTo(x - vw * 0.78, y + tl); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        // Ground contact shadow
+        const sh = ctx.createRadialGradient(x, y + 1, vw * 0.1, x, y + 1, vw * 0.74);
+        sh.addColorStop(0, 'rgba(0,0,0,0.85)'); sh.addColorStop(0.65, 'rgba(0,0,0,0.4)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(x, y + vh * 0.02, vw * 0.68, Math.max(2, vh * 0.18), 0, 0, Math.PI * 2); ctx.fill();
+        // Tires
+        ctx.fillStyle = '#070d0b';
+        rr(x - vw * 0.46, y - wh * 0.92, ww, wh, Math.max(1, 3 * scale)); ctx.fill();
+        rr(x + vw * 0.46 - ww, y - wh * 0.92, ww, wh, Math.max(1, 3 * scale)); ctx.fill();
+        // Body silhouette
+        const bcols = [['#1d312b','#0d1a16','#2c463d'],['#2a3532','#101816','#3d4c48'],['#262420','#0e110f','#423b30']];
+        const [bm, bd, bh] = bcols[v.hv % 3];
+        const bg = ctx.createLinearGradient(x - vw * 0.5, y - vh, x + vw * 0.5, y);
+        bg.addColorStop(0, bd); bg.addColorStop(0.32, bm); bg.addColorStop(0.5, bh); bg.addColorStop(0.72, bm); bg.addColorStop(1, bd);
+        const lh = vh * (v.kind === 'van' ? 0.62 : v.kind === 'mpv' ? 0.54 : 0.52);
+        const topY = y - vh, botY = y - wh * 0.25;
+        const rw = vw * (v.kind === 'van' ? 0.78 : v.kind === 'mpv' ? 0.72 : 0.66);
+        if (vw > 16) {
+          ctx.fillStyle = '#142420';
+          ctx.beginPath(); ctx.ellipse(x - vw * 0.51, y - lh * 0.92, vw * 0.06, vh * 0.07, -0.15, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(x + vw * 0.51, y - lh * 0.92, vw * 0.06, vh * 0.07, 0.15, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(x - vw * 0.49, botY);
+        ctx.lineTo(x - vw * 0.48, y - lh * 0.85);
+        ctx.quadraticCurveTo(x - vw * 0.44, y - lh * 1.1, x - rw * 0.5, topY + vh * 0.08);
+        ctx.quadraticCurveTo(x, topY - vh * 0.04, x + rw * 0.5, topY + vh * 0.08);
+        ctx.quadraticCurveTo(x + vw * 0.44, y - lh * 1.1, x + vw * 0.48, y - lh * 0.85);
+        ctx.lineTo(x + vw * 0.49, botY);
+        ctx.closePath(); ctx.fill();
+        // Roof highlight
+        ctx.strokeStyle = 'rgba(226,200,150,0.38)'; ctx.lineWidth = Math.max(0.6, 1.2 * scale);
+        ctx.beginPath(); ctx.moveTo(x - rw * 0.44, topY + vh * 0.06); ctx.quadraticCurveTo(x, topY - vh * 0.02, x + rw * 0.44, topY + vh * 0.06); ctx.stroke();
+        // Glass
+        const gg = ctx.createLinearGradient(x, topY + vh * 0.1, x, y - lh);
+        gg.addColorStop(0, 'rgba(130,170,158,0.36)'); gg.addColorStop(0.55, 'rgba(18,36,32,0.88)'); gg.addColorStop(1, 'rgba(8,16,14,0.96)');
+        ctx.fillStyle = gg;
+        const gtw = rw * 0.84, gbw = vw * (v.kind === 'van' ? 0.82 : 0.78);
+        ctx.beginPath(); ctx.moveTo(x - gtw * 0.5, topY + vh * 0.12); ctx.lineTo(x + gtw * 0.5, topY + vh * 0.12); ctx.lineTo(x + gbw * 0.5, y - lh * (v.kind === 'van' ? 0.88 : 0.96)); ctx.lineTo(x - gbw * 0.5, y - lh * (v.kind === 'van' ? 0.88 : 0.96)); ctx.closePath(); ctx.fill();
+        // Lamps
+        const ly = y - lh * 0.54, lw = vw * 0.17, lht = Math.max(1.8, vh * 0.11);
+        if (inc) {
+          ctx.fillStyle = '#091210'; ctx.fillRect(x - vw * 0.21, ly - lht * 0.15, vw * 0.42, lht * 1.15);
+          ctx.strokeStyle = 'rgba(226,200,150,0.38)'; ctx.lineWidth = Math.max(0.5, 0.9 * scale); ctx.strokeRect(x - vw * 0.21, ly - lht * 0.15, vw * 0.42, lht * 1.15);
+          ctx.save(); ctx.globalCompositeOperation = 'screen';
+          [-vw * 0.34, vw * 0.34].forEach(ox => {
+            const gl = ctx.createRadialGradient(x + ox, ly + lht * 0.4, 0, x + ox, ly + lht * 0.4, vw * 0.24);
+            gl.addColorStop(0, 'rgba(255,253,240,1)'); gl.addColorStop(0.28, 'rgba(255,232,178,0.72)'); gl.addColorStop(1, 'rgba(255,210,130,0)');
+            ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x + ox, ly + lht * 0.4, vw * 0.24, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fffdf2'; rr(x + ox - lw * 0.5, ly, lw, lht, lht * 0.4); ctx.fill();
+          });
+          ctx.restore();
+        } else {
+          ctx.save(); ctx.globalCompositeOperation = 'screen';
+          ctx.strokeStyle = 'rgba(255,68,48,0.58)'; ctx.lineWidth = Math.max(1, 2 * scale);
+          ctx.beginPath(); ctx.moveTo(x - vw * 0.36, ly + lht * 0.45); ctx.lineTo(x + vw * 0.36, ly + lht * 0.45); ctx.stroke();
+          [-vw * 0.34, vw * 0.34].forEach(ox => {
+            const gl = ctx.createRadialGradient(x + ox, ly + lht * 0.4, 0, x + ox, ly + lht * 0.4, vw * 0.22);
+            gl.addColorStop(0, 'rgba(255,95,70,0.98)'); gl.addColorStop(0.35, 'rgba(217,56,41,0.65)'); gl.addColorStop(1, 'rgba(217,56,41,0)');
+            ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x + ox, ly + lht * 0.4, vw * 0.22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ff6b52'; rr(x + ox - lw * 0.5, ly, lw, lht, lht * 0.4); ctx.fill();
+          });
+          ctx.restore();
+        }
+        if (v.kind === 'van' && vw > 18) {
+          ctx.fillStyle = inc ? 'rgba(255,235,180,0.85)' : 'rgba(255,95,70,0.8)';
+          ctx.beginPath(); ctx.arc(x - rw * 0.34, topY + vh * 0.08, Math.max(1, 1.8 * scale), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + rw * 0.34, topY + vh * 0.08, Math.max(1, 1.8 * scale), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      };
+      const tick = now => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now;
+        if (!width || !height) { requestAnimationFrame(tick); return; }
+        const boost = fleetSpeedBoost.val;
+        const ms = prefersReduced ? 0 : 1 + boost * 1.65;
+        roadOffset = (roadOffset + dt * 0.92 * ms) % 1;
+        const t = now * 0.001, cx = width * 0.5;
+        const top = proj(0.001), bot = proj(1.0), hY = top.horizonY;
+        const sky = ctx.createLinearGradient(0, 0, 0, hY + 40);
+        sky.addColorStop(0, '#04100d'); sky.addColorStop(0.65, '#0a221b'); sky.addColorStop(1, '#15342a');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+        const hg = ctx.createRadialGradient(cx, hY, 2, cx, hY, Math.max(width * 0.34, 240));
+        hg.addColorStop(0, 'rgba(235,198,128,0.42)'); hg.addColorStop(0.22, 'rgba(194,155,87,0.16)'); hg.addColorStop(0.62, 'rgba(20,56,46,0.12)'); hg.addColorStop(1, 'rgba(5,18,15,0)');
+        ctx.fillStyle = hg; ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#071914';
+        ctx.beginPath(); ctx.moveTo(0, hY + 2); ctx.quadraticCurveTo(width * 0.14, hY - 26, width * 0.32, hY - 6); ctx.quadraticCurveTo(width * 0.44, hY + 4, cx, hY + 1); ctx.quadraticCurveTo(width * 0.58, hY + 4, width * 0.72, hY - 8); ctx.quadraticCurveTo(width * 0.88, hY - 24, width, hY + 2); ctx.lineTo(width, hY + 12); ctx.lineTo(0, hY + 12); ctx.closePath(); ctx.fill();
+        const gg = ctx.createLinearGradient(0, hY, 0, height);
+        gg.addColorStop(0, '#071813'); gg.addColorStop(0.45, '#061410'); gg.addColorStop(1, '#040d0a');
+        ctx.fillStyle = gg; ctx.fillRect(0, hY, width, height - hY);
+        const ag = ctx.createLinearGradient(0, hY, 0, height);
+        ag.addColorStop(0, '#1c2b26'); ag.addColorStop(0.28, '#131d1a'); ag.addColorStop(1, '#0b110f');
+        ctx.fillStyle = ag;
+        ctx.beginPath(); ctx.moveTo(cx - top.roadW * 0.5, hY); ctx.lineTo(cx + top.roadW * 0.5, hY); ctx.lineTo(cx + bot.roadW * 0.5, height); ctx.lineTo(cx - bot.roadW * 0.5, height); ctx.closePath(); ctx.fill();
+        const rs = ctx.createLinearGradient(0, hY, 0, height);
+        rs.addColorStop(0, 'rgba(226,200,150,0.24)'); rs.addColorStop(0.32, 'rgba(194,155,87,0.08)'); rs.addColorStop(1, 'rgba(194,155,87,0)');
+        ctx.fillStyle = rs;
+        ctx.beginPath(); ctx.moveTo(cx - top.roadW * 0.34, hY); ctx.lineTo(cx + top.roadW * 0.34, hY); ctx.lineTo(cx + bot.roadW * 0.24, height); ctx.lineTo(cx - bot.roadW * 0.24, height); ctx.closePath(); ctx.fill();
+        for (let i = 0; i < 14; i++) {
+          const z0 = (i + roadOffset) / 14, z1 = (i + roadOffset + 0.45) / 14;
+          if (z0 <= 0.01 || z0 > 1.02) continue;
+          const a = proj(z0), b = proj(Math.min(1.04, z1));
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255,253,249,0.018)' : 'rgba(0,0,0,0.06)';
+          ctx.beginPath(); ctx.moveTo(cx - a.roadW * 0.5, a.y); ctx.lineTo(cx + a.roadW * 0.5, a.y); ctx.lineTo(cx + b.roadW * 0.5, b.y); ctx.lineTo(cx - b.roadW * 0.5, b.y); ctx.closePath(); ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(226,200,150,0.42)'; ctx.lineWidth = compact ? 1.5 : 2;
+        [-0.5, 0.5].forEach(s => { ctx.beginPath(); ctx.moveTo(cx + s * top.roadW, hY); ctx.lineTo(cx + s * bot.roadW, height); ctx.stroke(); });
+        for (let i = 0; i < 11; i++) {
+          const zs = (i + roadOffset) / 11, ze = zs + 0.44 / 11;
+          if (zs > 1.02) continue;
+          const s = proj(Math.max(0.01, zs)), e = proj(Math.min(1.06, ze)), fade = Math.min(1, zs * 3.2);
+          ctx.strokeStyle = `rgba(244,241,234,${0.58 * fade})`; ctx.lineWidth = Math.max(0.8, 3.2 * s.p);
+          [-0.255, 0.255].forEach(lx => { ctx.beginPath(); ctx.moveTo(cx + lx * s.roadW, s.y); ctx.lineTo(cx + lx * e.roadW, e.y); ctx.stroke(); });
+          ctx.fillStyle = `rgba(226,200,150,${0.88 * fade})`;
+          ctx.beginPath(); ctx.ellipse(cx, s.y, Math.max(1, 2.8 * s.p), Math.max(0.6, 1.3 * s.p), 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(194,155,87,0.35)'; ctx.lineWidth = compact ? 1.2 : 1.8;
+        ctx.beginPath(); ctx.moveTo(cx, hY); ctx.lineTo(cx, height); ctx.stroke();
+        const lc = compact ? 5 : 6, lo = (roadOffset * 0.5 + (t * 0.38 * ms) % 1) % 1;
+        for (let i = 0; i < lc; i++) {
+          const z = (i + lo) / lc; if (z < 0.08 || z > 1.06) continue;
+          const lp = proj(z), fade = Math.min(1, (z - 0.05) * 3.5), ph = (compact ? 64 : 112) * lp.scale;
+          [-1, 1].forEach(side => {
+            const bx = cx + side * lp.roadW * 0.54, ax = cx + side * lp.roadW * 0.44, ty = lp.y - ph;
+            ctx.save(); ctx.globalCompositeOperation = 'screen';
+            const pr = Math.max(12, 76 * lp.scale), pl = ctx.createRadialGradient(ax, lp.y, 1, ax, lp.y, pr);
+            pl.addColorStop(0, `rgba(226,200,150,${0.15 * fade})`); pl.addColorStop(1, 'rgba(226,200,150,0)');
+            ctx.fillStyle = pl; ctx.beginPath(); ctx.ellipse(ax, lp.y, pr, pr * 0.25, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            ctx.strokeStyle = `rgba(28,52,44,${0.82 * fade})`; ctx.lineWidth = Math.max(1, 2.4 * lp.scale);
+            ctx.beginPath(); ctx.moveTo(bx, lp.y); ctx.lineTo(bx, ty); ctx.lineTo(ax, ty); ctx.stroke();
+            ctx.save(); ctx.globalCompositeOperation = 'screen';
+            const br = Math.max(2, 16 * lp.scale), bl = ctx.createRadialGradient(ax, ty + 2, 0.5, ax, ty + 2, br);
+            bl.addColorStop(0, `rgba(255,240,198,${0.9 * fade})`); bl.addColorStop(0.3, `rgba(226,200,150,${0.35 * fade})`); bl.addColorStop(1, 'rgba(226,200,150,0)');
+            ctx.fillStyle = bl; ctx.beginPath(); ctx.arc(ax, ty + 2, br, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          });
+        }
+        vehicles.forEach(v => {
+          if (!prefersReduced) {
+            if (v.lane < 0) { v.z += v.speed * dt * ms; if (v.z > 1.34) v.z = 0.05; }
+            else { v.z -= v.speed * 0.78 * dt * ms; if (v.z < 0.05) v.z = 1.32; }
+          }
+        });
+        vehicles.slice().sort((a, b) => a.z - b.z).forEach(v => drawV(v, cx, t));
+        const hf = ctx.createLinearGradient(0, hY - 12, 0, hY + 46);
+        hf.addColorStop(0, 'rgba(18,46,38,0.6)'); hf.addColorStop(0.45, 'rgba(22,52,42,0.25)'); hf.addColorStop(1, 'rgba(22,52,42,0)');
+        ctx.fillStyle = hf; ctx.fillRect(0, hY - 12, width, 58);
+        if (boost > 0.08) {
+          ctx.save(); ctx.strokeStyle = `rgba(226,200,150,${0.22 * boost})`; ctx.lineWidth = 1.4;
+          for (let i = 0; i < 6; i++) {
+            const sx = cx + (i - 2.5) * width * 0.09, sy = hY + ((i * 83 + t * 290) % (height - hY));
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (sx - cx) * 0.14, sy + 42 + boost * 40); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        const sv = ctx.createLinearGradient(0, 0, width, 0);
+        sv.addColorStop(0, 'rgba(5,18,15,0.92)'); sv.addColorStop(0.18, 'rgba(5,18,15,0.2)'); sv.addColorStop(0.5, 'rgba(5,18,15,0)'); sv.addColorStop(0.82, 'rgba(5,18,15,0.2)'); sv.addColorStop(1, 'rgba(5,18,15,0.92)');
+        ctx.fillStyle = sv; ctx.fillRect(0, 0, width, height);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    startHighwayCanvas('fleet-highway-canvas', false);
+    startHighwayCanvas('fleet-highway-canvas-mobile', true);
+
+    document.getElementById('per-km-rows').innerHTML = FLEET.map(v => `
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-4 hover:bg-[#ebe5d8]/70 transition sm:flex-nowrap sm:gap-4 sm:px-6">
+        <div class="flex min-w-0 items-center gap-3 sm:gap-4"><img src="${v.img}" alt="${v.name}" loading="lazy" style="object-position:${v.tpos};" class="h-12 w-20 shrink-0 rounded-xl border border-[#112d26]/15 bg-[#0c211c] object-cover shadow-sm sm:h-14 sm:w-24"/><div class="min-w-0"><p class="text-base font-extrabold leading-tight text-[#0c211c] sm:text-lg">${v.name}</p><p class="mt-0.5 text-xs font-bold text-[#2f4941] sm:text-sm">${v.seat} Seater AC</p></div></div>
+        <div class="ml-auto flex shrink-0 items-center gap-2.5 sm:gap-3.5"><span class="font-mono text-xl font-extrabold text-[#0c211c] sm:text-2xl">₹${v.rate}/km</span><a href="#home" onclick="selectVehicle('${v.id}')" class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#112d26]/20 bg-white font-bold hover:bg-[#d95d39] hover:border-[#d95d39] hover:text-white transition">↗</a></div>
+      </div>
+    `).join('');
+
+    const tSlides = Array.from(document.querySelectorAll('.tariff-bg-slide'));
+    const tLabel = document.getElementById('tariff-now-showing');
+    const tDots = document.getElementById('tariff-dots');
+    let tIdx = 0;
+    function renderTariffShowcase() {
+      tSlides.forEach((s, i) => s.classList.toggle('active', i === tIdx));
+      if (tLabel && FLEET[tIdx]) tLabel.textContent = 'Live Showcase: ' + FLEET[tIdx].name;
+      if (tDots) tDots.innerHTML = FLEET.map((_, i) => `<span class="h-1.5 rounded-full transition-all duration-300 ${i===tIdx?'w-5 bg-[#e2c896]':'w-1.5 bg-white/30'}"></span>`).join('');
+    }
+    renderTariffShowcase();
+    setInterval(() => { tIdx = (tIdx + 1) % FLEET.length; renderTariffShowcase(); }, 3400);
+
+    document.getElementById('why-grid').innerHTML = WHY.map(([t,d,i]) => `
+      <div class="reveal ivory-card ivory-hover rounded-2xl p-6"><div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#112d26] text-lg text-[#e2c896]">${i}</div><h3 class="font-editorial mt-4 text-xl font-bold text-[#0c211c]">${t}</h3><p class="mt-2 text-sm leading-relaxed text-[#3f554e]">${d}</p></div>
+    `).join('');
+
+    document.getElementById('services-grid').innerHTML = SERVICES.map(([t,h,ic]) => `
+      <a href="#home" onclick="document.getElementById('bk-notes').value='Service: ${t}'" class="group flex items-center justify-between gap-4 rounded-2xl border p-5 shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 ${h?'border-[#e2c896]/50 bg-[#0f2922]/90 text-[#fffdf9] hover:border-[#d95d39]':'border-white/50 bg-[#fffdf9]/95 text-[#0c211c] hover:border-[#d95d39]'}">
+        <div class="flex min-w-0 items-center gap-3.5">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${h?'bg-white/10 text-[#e2c896]':'bg-[#ebe5d8] text-[#112d26]'}">${SERVICE_ICONS[ic]}</span>
+          <span class="truncate font-editorial text-lg font-bold">${t}</span>
+        </div>
+        <span class="shrink-0 text-lg font-bold transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${h?'text-[#e2c896]':'text-[#d95d39]'}">↗</span>
+      </a>
+    `).join('');
+
+    const srvSlides = Array.from(document.querySelectorAll('.service-bg-slide'));
+    const srvLabel = document.getElementById('service-now-showing');
+    const srvDots = document.getElementById('service-dots');
+    let srvIdx = 0;
+    function renderServiceShowcase() {
+      srvSlides.forEach((s, i) => s.classList.toggle('active', i === srvIdx));
+      if (srvLabel && DEST_SERIES[srvIdx]) srvLabel.textContent = DEST_SERIES[srvIdx];
+      if (srvDots) srvDots.innerHTML = DEST_SERIES.map((_, i) => `<span class="h-1.5 rounded-full transition-all duration-300 ${i===srvIdx?'w-5 bg-[#e2c896]':'w-1.5 bg-white/30'}"></span>`).join('');
+    }
+    renderServiceShowcase();
+    setInterval(() => { srvIdx = (srvIdx + 1) % DEST_SERIES.length; renderServiceShowcase(); }, 3600);
+
+    document.getElementById('faq-list').innerHTML = FAQS.map(([q,a],i) => `
+      <div class="acc-item ${i===0?'open':''} overflow-hidden rounded-2xl border border-[#112d26]/10 bg-[#fffdf9]">
+        <button type="button" aria-expanded="${i===0?'true':'false'}" class="acc-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left"><span class="font-editorial text-base font-semibold sm:text-lg">${q}</span><span class="acc-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#112d26]/15">+</span></button>
+        <div class="acc-body"><div class="acc-inner"><p class="border-t border-[#112d26]/10 px-5 pb-4 pt-3 text-sm text-[#4f645d]">${a}</p></div></div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.acc-btn').forEach(b => b.onclick = () => { const o = b.closest('.acc-item').classList.toggle('open'); b.setAttribute('aria-expanded', o?'true':'false'); });
+
+    const vSel = document.getElementById('bk-vehicle');
+    vSel.innerHTML = FLEET.map(v => `<option value="${v.id}" class="bg-[#0d251f] text-[#fffdf9]">${v.name} — ₹${v.rate}/km (${v.seat}S)</option>`).join('');
+    let tripType = 'One-way', pax = 2;
+    document.getElementById('bk-date').min = new Date().toISOString().split('T')[0];
+
+    function updateSum() {
+      const v = FLEET.find(x => x.id === vSel.value) || FLEET[0];
+      const sImg = document.getElementById('sum-img');
+      sImg.src = v.img;
+      sImg.style.objectPosition = v.tpos;
+      document.getElementById('sum-name').textContent = v.name;
+      document.getElementById('sum-rate').textContent = `₹${v.rate}/km • ${v.seat} Seater AC`;
+      document.getElementById('pax-max').textContent = v.seat;
+      const c = (document.getElementById('bk-pickup').value + ' ' + document.getElementById('bk-dest').value).toLowerCase();
+      const box = document.getElementById('sum-fixed-box');
+      if (tripType === 'One-way' && v.group && (c.includes('silvassa')||c.includes('vapi')) && (c.includes('mumbai')||c.includes('surat'))) {
+        const isM = c.includes('mumbai');
+        const p = v.group==='sedan'?2500:v.group==='ertiga'?3500:(isM?6500:6000);
+        document.getElementById('sum-fixed-note').innerHTML = `<strong class="text-[#e2c896]">Fixed Fare:</strong> ${isM?'Mumbai':'Surat'} Airport`;
+        document.getElementById('sum-fixed-price').textContent = `₹${p.toLocaleString('en-IN')}`;
+        box.classList.remove('hidden'); box.classList.add('flex');
+      } else { box.classList.add('hidden'); box.classList.remove('flex'); }
+    }
+    window.selectVehicle = id => { vSel.value = id; updateSum(); };
+    window.presetAirport = (id,p,d,n) => { vSel.value = id; document.getElementById('bk-pickup').value = p; document.getElementById('bk-dest').value = d; document.getElementById('bk-notes').value = n; updateSum(); };
+    vSel.onchange = updateSum;
+    document.getElementById('bk-pickup').oninput = updateSum;
+    document.getElementById('bk-dest').oninput = updateSum;
+
+    document.querySelectorAll('.trip-btn').forEach(b => b.onclick = () => {
+      tripType = b.dataset.trip;
+      document.querySelectorAll('.trip-btn').forEach(x => x.className = 'trip-btn whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-bold text-[#dce5e1]');
+      b.className = 'trip-btn whitespace-nowrap rounded-lg bg-[#e2c896] px-3.5 py-1.5 text-xs font-bold text-[#0c211c]';
+      updateSum();
+    });
+    document.getElementById('pax-dec').onclick = () => { pax = Math.max(1, pax - 1); document.getElementById('pax-val').textContent = pax; };
+    document.getElementById('pax-inc').onclick = () => { pax = Math.min(17, pax + 1); document.getElementById('pax-val').textContent = pax; };
+    document.querySelectorAll('.flt-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.flt-btn').forEach(x => x.className = 'flt-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold text-[#dce5e1] hover:text-white');
+      b.className = 'flt-btn whitespace-nowrap rounded-xl bg-[#e2c896] px-3.5 py-2 text-xs font-extrabold text-[#0c211c]';
+      setFleetFilter(b.dataset.cat);
+    });
+
+    const closeModal = () => { const m = document.getElementById('wa-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    document.getElementById('modal-close').onclick = closeModal;
+    document.getElementById('wa-modal').onclick = e => { if (e.target.id === 'wa-modal') closeModal(); };
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('copy-msg').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('modal-msg').textContent); document.getElementById('copy-msg').textContent = '✓ Copied'; setTimeout(()=>document.getElementById('copy-msg').textContent='Copy',1800); } catch {} };
+
+    document.getElementById('booking-form').onsubmit = e => {
+      e.preventDefault();
+      const pickup = document.getElementById('bk-pickup').value.trim();
+      const dest = document.getElementById('bk-dest').value.trim();
+      const date = document.getElementById('bk-date').value;
+      const time = document.getElementById('bk-time').value;
+      const name = document.getElementById('bk-name').value.trim();
+      const mobile = document.getElementById('bk-mobile').value.trim();
+      const notes = document.getElementById('bk-notes').value.trim();
+      const v = FLEET.find(x => x.id === vSel.value);
+      let ok = true;
+      const se = (id, bad) => { document.getElementById(id).classList.toggle('hidden', !bad); if (bad) ok = false; };
+      se('err-pickup', pickup.length < 2); se('err-dest', dest.length < 2); se('err-date', !date); se('err-name', name.length < 2); se('err-mobile', mobile.replace(/\D/g,'').length < 10);
+      if (!ok) { e.target.classList.remove('animate-shake'); void e.target.offsetWidth; e.target.classList.add('animate-shake'); return; }
+      const msg = `Hello Travel with Vishal,\nCab Booking Enquiry:\n\nTrip: ${tripType}\nFrom: ${pickup}\nTo: ${dest}\nDate: ${date} | Time: ${time}\nPassengers: ${pax}\nVehicle: ${v.name} (₹${v.rate}/km)\nName: ${name}\nMobile: ${mobile}${notes?`\nNote: ${notes}`:''}`;
+      const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      document.getElementById('modal-msg').textContent = msg;
+      document.getElementById('wa-direct-link').href = url;
+      const dbStatus = document.getElementById('modal-db-status');
+      if (dbStatus) { dbStatus.classList.remove('hidden'); dbStatus.textContent = 'Saving enquiry to Supabase…'; dbStatus.className = 'mt-1.5 font-mono text-[11px] font-semibold text-[#4f645d]'; }
+      const m = document.getElementById('wa-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      fetch(`${SUPABASE_URL}/rest/v1/booking_enquiries`, {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'return=minimal' }),
+        body: JSON.stringify({
+          trip_type: tripType,
+          pickup_location: pickup,
+          destination: dest,
+          travel_date: date,
+          pickup_time: time,
+          passengers: pax,
+          vehicle_id: v.id,
+          vehicle_name: v.name,
+          rate_per_km: v.rate,
+          customer_name: name,
+          customer_mobile: mobile,
+          notes: notes || null,
+          source: 'preview-html',
+          status: 'new',
+        }),
+      }).then(res => {
+        if (!dbStatus) return;
+        if (res.ok) {
+          dbStatus.textContent = '✓ Saved to Supabase booking_enquiries';
+          dbStatus.className = 'mt-1.5 font-mono text-[11px] font-semibold text-[#184237]';
+        } else {
+          dbStatus.textContent = 'WhatsApp ready (run SQL migration to enable DB saving)';
+          dbStatus.className = 'mt-1.5 font-mono text-[11px] font-semibold text-[#9c3114]';
+        }
+      }).catch(() => {
+        if (!dbStatus) return;
+        dbStatus.textContent = 'WhatsApp ready (offline — DB save skipped)';
+        dbStatus.className = 'mt-1.5 font-mono text-[11px] font-semibold text-[#9c3114]';
+      });
+    };
+
+    let sIdx = 0;
+    const starSvg = '<svg class="h-4 w-4 text-[#d99b26]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+    const renderSlide = () => {
+      const s = SLIDES[sIdx];
+      document.getElementById('test-stars').innerHTML = starSvg.repeat(s.rating) + `<span class="ml-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#184237]">${s.rating}.0 / 5</span>`;
+      document.getElementById('test-title').textContent = s.quote;
+      document.getElementById('test-body').innerHTML = `${s.name} <span class="font-medium text-[#4f645d]">– ${s.city}</span>`;
+      const td = document.getElementById('test-dots');
+      if (td) td.innerHTML = SLIDES.map((_, i) => `<button type="button" aria-label="View review ${i+1}" onclick="sIdx=${i};renderSlide();" class="h-2 rounded-full transition-all duration-300 ${i===sIdx?'w-6 bg-[#d95d39]':'w-2 bg-[#112d26]/20'}"></button>`).join('');
+    };
+    window.renderSlide = renderSlide;
+    renderSlide();
+    document.getElementById('test-prev').onclick = () => { sIdx = (sIdx - 1 + SLIDES.length) % SLIDES.length; renderSlide(); };
+    document.getElementById('test-next').onclick = () => { sIdx = (sIdx + 1) % SLIDES.length; renderSlide(); };
+    setInterval(() => { sIdx = (sIdx + 1) % SLIDES.length; renderSlide(); }, 5600);
+    // Load approved reviews from Supabase once SQL migration is applied
+    fetch(`${SUPABASE_URL}/rest/v1/testimonials?select=name,route,quote,rating&approved=eq.true&order=created_at.desc`, { headers: sbHeaders() })
+      .then(r => r.ok ? r.json() : [])
+      .then(rows => {
+        if (Array.isArray(rows) && rows.length > 0) {
+          SLIDES.length = 0;
+          rows.forEach(row => SLIDES.push({ rating: row.rating || 5, name: row.name, city: row.route, quote: row.quote.startsWith('“') ? row.quote : `“${row.quote}”` }));
+          sIdx = 0;
+          renderSlide();
+        }
+      }).catch(() => {});
+
+    const mm = document.getElementById('mobile-menu');
+    document.getElementById('menu-open').onclick = () => { mm.classList.remove('hidden'); mm.classList.add('flex'); };
+    document.getElementById('menu-close').onclick = () => { mm.classList.add('hidden'); mm.classList.remove('flex'); };
+    document.querySelectorAll('.m-link').forEach(a => a.onclick = () => { mm.classList.add('hidden'); mm.classList.remove('flex'); });
+
+    const btt = document.getElementById('back-to-top'), ring = document.getElementById('btt-ring'), fwa = document.getElementById('float-wa');
+    btt.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? window.scrollY / max : 0;
+      document.getElementById('scroll-progress').style.transform = `scaleX(${pct})`;
+      ring.style.strokeDashoffset = 132 - 132 * pct;
+      if (window.scrollY > 620) { fwa.classList.remove('hidden'); fwa.classList.add('flex'); } else { fwa.classList.add('hidden'); fwa.classList.remove('flex'); }
+      if (window.scrollY > 480) { btt.classList.remove('hidden'); btt.classList.add('flex'); } else { btt.classList.add('hidden'); btt.classList.remove('flex'); }
+    }, { passive: true });
+
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in-view');
+        en.target.querySelectorAll('.counter').forEach(c => {
+          if (c.dataset.done) return; c.dataset.done = '1';
+          const tgt = +c.dataset.target, t0 = performance.now();
+          const step = n => { const p = Math.min((n-t0)/950, 1); c.textContent = Math.round((1-Math.pow(1-p,3))*tgt); if (p < 1) requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        });
+        io.unobserve(en.target);
+      }
+    }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
