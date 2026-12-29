@@ -50,6 +50,15 @@ export const OUTSTATION_DESTINATIONS: OutstationDestination[] = [
     image: '/images/dest-shirdi.jpg',
     imagePosition: '50% 50%',
   },
+  {
+    id: 'custom-yatra',
+    index: '05',
+    name: 'Any Other Yatra',
+    state: 'Custom Route',
+    subtitle: 'Dwarka, Ambaji, Nashik, Trimbakeshwar, Statue of Unity, or any pilgrimage & family yatra across India.',
+    image: '/images/dest-family.jpg',
+    imagePosition: '50% 55%',
+  },
 ];
 
 export const OutstationSection: React.FC<{
@@ -121,7 +130,7 @@ export const OutstationSection: React.FC<{
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/45 bg-[#0c211c]/85 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e2c896] backdrop-blur-md">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]" />
-                    <span>Outstation {current.index} / 04</span>
+                    <span>Outstation {current.index} / 05</span>
                     <span className="text-white/40">•</span>
                     <span>{current.state}</span>
                   </div>
@@ -144,7 +153,7 @@ export const OutstationSection: React.FC<{
               onClick={() => handleBook(current.name)}
               className="btn-sheen inline-flex items-center gap-2 rounded-2xl bg-[#d95d39] px-6 py-4 text-sm font-extrabold uppercase tracking-wider text-white shadow-[0_18px_38px_-12px_rgba(217,93,57,0.75)] transition hover:bg-[#c54d2b]"
             >
-              Book Trip to {current.name}
+              {current.id === 'custom-yatra' ? 'Plan Your Yatra' : `Book Trip to ${current.name}`}
               <ArrowUpRight className="h-4 w-4" />
             </button>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e2c896]/90">
@@ -153,16 +162,19 @@ export const OutstationSection: React.FC<{
           </div>
         </div>
 
-        {/* Interactive 4-Destination Selector Cards */}
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Interactive 5-Destination Selector Cards */}
+        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {OUTSTATION_DESTINATIONS.map((dest, i) => {
             const active = i === activeIdx;
+            const isLast = i === OUTSTATION_DESTINATIONS.length - 1;
             return (
               <button
                 key={dest.id}
                 type="button"
                 onClick={() => setActiveIdx(i)}
                 className={`group relative overflow-hidden rounded-2xl border p-4 text-left backdrop-blur-xl transition-all duration-300 ${
+                  isLast ? 'sm:col-span-2 lg:col-span-1' : ''
+                } ${
                   active
                     ? 'border-[#e2c896] bg-[#0e2a22]/92 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.8)]'
                     : 'border-white/20 bg-[#0b201b]/75 hover:border-[#e2c896]/60 hover:bg-[#0d2720]/85'

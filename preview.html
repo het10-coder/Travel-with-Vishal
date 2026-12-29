@@ -653,6 +653,7 @@
         <img src="./public/images/dest-salangpur.jpg" alt="" class="outstation-bg-slide" />
         <img src="./public/images/dest-ujjain.jpg" alt="" class="outstation-bg-slide" />
         <img src="./public/images/dest-shirdi.jpg" alt="" class="outstation-bg-slide" />
+        <img src="./public/images/dest-family.jpg" alt="" class="outstation-bg-slide" style="object-position:50% 55%;" />
         <div class="absolute inset-0 bg-gradient-to-b from-[#071612]/90 via-[#0a1f19]/50 to-[#071612]/90"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#071612]/80 via-transparent to-[#071612]/40"></div>
       </div>
@@ -669,7 +670,7 @@
             <div id="outstation-spotlight" class="out-fade-text mt-5 min-h-[168px] sm:min-h-[180px]">
               <div class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-[#0c211c]/90 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e2c896] backdrop-blur-md">
                 <span class="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]"></span>
-                <span id="out-badge">Outstation 01 / 04 • Gujarat</span>
+                <span id="out-badge">Outstation 01 / 05 • Gujarat</span>
               </div>
               <h2 id="out-title" class="font-editorial mt-4 text-3xl font-bold leading-tight text-[#fffdf9] drop-shadow-sm sm:text-5xl lg:text-[3.35rem]">Somnath Mahadev Mandir</h2>
               <p id="out-subtitle" class="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#e6ede9] sm:text-base">Coastal Jyotirlinga pilgrimage with comfortable AC highway travel from Silvassa &amp; Vapi.</p>
@@ -685,7 +686,7 @@
           </div>
         </div>
 
-        <div id="outstation-cards" class="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div id="outstation-cards" class="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5"></div>
       </div>
     </section>
 
@@ -856,6 +857,7 @@
       { id: 'sarangpur', idx: '02', name: 'Sarangpur', state: 'Gujarat', sub: 'Peaceful darshan trip to Shree Kashtabhanjan Dev Hanumanji Mandir for families and groups.' },
       { id: 'ujjain', idx: '03', name: 'Ujjain Mahakaleshwar', state: 'Madhya Pradesh', sub: 'Outstation journey to Mahakaleshwar Jyotirlinga & Mahakal Lok in spacious sedans, MPVs or 17-seater vans.' },
       { id: 'shirdi', idx: '04', name: 'Shirdi', state: 'Maharashtra', sub: 'Direct outstation ride to Shree Sai Baba Samadhi Mandir with doorstep pickup and return options.' },
+      { id: 'custom-yatra', idx: '05', name: 'Any Other Yatra', state: 'Custom Route', sub: 'Dwarka, Ambaji, Nashik, Trimbakeshwar, Statue of Unity, or any pilgrimage & family yatra across India.' },
     ];
     const DEST_SERIES = [
       'Somnath Mandir, Gujarat',
@@ -1352,10 +1354,11 @@
     let outIdx = 0;
     let outTimer = null;
 
-    function bookOutstation(name) {
+    function bookOutstation(dest) {
+      const isCustom = dest.id === 'custom-yatra';
       document.getElementById('bk-pickup').value = 'Silvassa / Vapi';
-      document.getElementById('bk-dest').value = name;
-      document.getElementById('bk-notes').value = `Outstation Trip: ${name}`;
+      document.getElementById('bk-dest').value = isCustom ? '' : dest.name;
+      document.getElementById('bk-notes').value = isCustom ? 'Custom Yatra Enquiry (please share destination & dates)' : `Outstation Trip: ${dest.name}`;
       if (typeof updateSum === 'function') updateSum();
       const hero = document.getElementById('home');
       if (hero) hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1367,27 +1370,29 @@
     };
     function renderOutstation(animateText = true) {
       const d = OUTSTATION[outIdx];
+      const cta = d.id === 'custom-yatra' ? 'Plan Your Yatra' : `Book Trip to ${d.name}`;
       outSlides.forEach((s, i) => s.classList.toggle('active', i === outIdx));
       if (animateText && outSpot) {
         outSpot.classList.add('switching');
         setTimeout(() => {
-          if (outBadge) outBadge.textContent = `Outstation ${d.idx} / 04 • ${d.state}`;
+          if (outBadge) outBadge.textContent = `Outstation ${d.idx} / 05 • ${d.state}`;
           if (outTitle) outTitle.textContent = d.name;
           if (outSub) outSub.textContent = d.sub;
-          if (outBookLabel) outBookLabel.textContent = `Book Trip to ${d.name}`;
+          if (outBookLabel) outBookLabel.textContent = cta;
           outSpot.classList.remove('switching');
         }, 180);
       } else {
-        if (outBadge) outBadge.textContent = `Outstation ${d.idx} / 04 • ${d.state}`;
+        if (outBadge) outBadge.textContent = `Outstation ${d.idx} / 05 • ${d.state}`;
         if (outTitle) outTitle.textContent = d.name;
         if (outSub) outSub.textContent = d.sub;
-        if (outBookLabel) outBookLabel.textContent = `Book Trip to ${d.name}`;
+        if (outBookLabel) outBookLabel.textContent = cta;
       }
       if (outCards) {
         outCards.innerHTML = OUTSTATION.map((item, i) => {
           const active = i === outIdx;
+          const isLast = i === OUTSTATION.length - 1;
           return `
-            <button type="button" onclick="selectOutstation(${i})" class="group relative overflow-hidden rounded-2xl border p-4 text-left backdrop-blur-xl transition-all duration-300 ${active ? 'border-[#e2c896] bg-[#0e2a22]/90 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.8)]' : 'border-white/20 bg-[#0b201b]/80 hover:border-[#e2c896]/60'}">
+            <button type="button" onclick="selectOutstation(${i})" class="group relative overflow-hidden rounded-2xl border p-4 text-left backdrop-blur-xl transition-all duration-300 ${isLast ? 'sm:col-span-2 lg:col-span-1' : ''} ${active ? 'border-[#e2c896] bg-[#0e2a22]/90 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.8)]' : 'border-white/20 bg-[#0b201b]/80 hover:border-[#e2c896]/60'}">
               <div class="flex items-start justify-between gap-2">
                 <span class="font-mono text-[11px] font-bold text-[#e2c896]">${item.idx}</span>
                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${active ? 'bg-[#d95d39] text-white' : 'bg-white/10 text-[#dce5e1]'}">${item.state}</span>
@@ -1408,7 +1413,7 @@
         renderOutstation(true);
       }, 4200);
     }
-    if (outBookBtn) outBookBtn.onclick = () => bookOutstation(OUTSTATION[outIdx].name);
+    if (outBookBtn) outBookBtn.onclick = () => bookOutstation(OUTSTATION[outIdx]);
     renderOutstation(false);
     restartOutTimer();
 

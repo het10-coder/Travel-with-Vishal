@@ -38,10 +38,13 @@ export function App() {
   }, []);
 
   const handleSelectOutstation = useCallback((destinationName: string) => {
+    const isCustom = destinationName === 'Any Other Yatra';
     setPreset({
       pickup: 'Silvassa / Vapi',
-      destination: destinationName,
-      notes: `Outstation Trip: ${destinationName}`,
+      destination: isCustom ? '' : destinationName,
+      notes: isCustom
+        ? 'Custom Yatra Enquiry (please share destination & dates)'
+        : `Outstation Trip: ${destinationName}`,
       nonce: Date.now(),
     });
   }, []);
