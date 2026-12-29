@@ -13,6 +13,7 @@ import { FleetShowcase } from './components/sections/FleetShowcase';
 import { PricingOverview } from './components/sections/PricingOverview';
 import { AirportTransfers } from './components/sections/AirportTransfers';
 import { WhyChooseUs } from './components/sections/WhyChooseUs';
+import { OutstationSection } from './components/sections/OutstationSection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { Testimonials } from './components/sections/Testimonials';
 import { FaqSection } from './components/sections/FaqSection';
@@ -36,6 +37,15 @@ export function App() {
     setPreset({ vehicleId, ...info, tripType: 'One-way', nonce: Date.now() });
   }, []);
 
+  const handleSelectOutstation = useCallback((destinationName: string) => {
+    setPreset({
+      pickup: 'Silvassa / Vapi',
+      destination: destinationName,
+      notes: `Outstation Trip: ${destinationName}`,
+      nonce: Date.now(),
+    });
+  }, []);
+
   const handleSelectService = useCallback((serviceTitle: string) => {
     setPreset({ notes: `Service: ${serviceTitle}`, nonce: Date.now() });
   }, []);
@@ -55,6 +65,7 @@ export function App() {
           <PricingOverview onBookVehicle={handleBookVehicle} />
           <AirportTransfers onBookAirport={handleBookAirport} />
           <WhyChooseUs />
+          <OutstationSection onSelectDestination={handleSelectOutstation} />
           <ServicesSection onSelectService={handleSelectService} />
           <Testimonials />
           <FaqSection />

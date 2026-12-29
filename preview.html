@@ -62,6 +62,12 @@
     .tariff-bg-slide.active { opacity: 1; transform: scale(1.11); }
     .service-bg-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transform: scale(1.04); transition: opacity 1.15s ease-in-out, transform 4.8s ease-out; }
     .service-bg-slide.active { opacity: 1; transform: scale(1.12); }
+    .outstation-bg-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transform: scale(1.04); transition: opacity 1.15s ease-in-out, transform 5.2s ease-out; }
+    .outstation-bg-slide.active { opacity: 1; transform: scale(1.12); }
+    @keyframes outProgress { from { width: 0%; } to { width: 100%; } }
+    .out-prog-anim { animation: outProgress 4.2s linear forwards; }
+    .out-fade-text { transition: opacity .35s ease, transform .4s var(--ease); }
+    .out-fade-text.switching { opacity: 0; transform: translateY(10px); }
     .route-dot-fwd { offset-path: path("M 10 21 Q 110 3 210 21"); animation: dotTravel 2.9s ease-in-out infinite; }
     .route-dot-rev { offset-path: path("M 210 35 Q 110 53 10 35"); animation: dotReturn 2.9s ease-in-out infinite -1.4s; }
 
@@ -640,6 +646,49 @@
       </div>
     </section>
 
+    <!-- 7.5. OUTSTATION TRIPS — LIVE CHANGING BACKGROUND & DESTINATION SPOTLIGHT -->
+    <section id="outstation" class="relative overflow-hidden bg-[#0a1d18] py-20 sm:py-28">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="./public/images/dest-somnath.jpg" alt="" class="outstation-bg-slide active" />
+        <img src="./public/images/dest-salangpur.jpg" alt="" class="outstation-bg-slide" />
+        <img src="./public/images/dest-ujjain.jpg" alt="" class="outstation-bg-slide" />
+        <img src="./public/images/dest-shirdi.jpg" alt="" class="outstation-bg-slide" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#071612]/90 via-[#0a1f19]/50 to-[#071612]/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#071612]/80 via-transparent to-[#071612]/40"></div>
+      </div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e2c896]/60 to-transparent"></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-end gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-[#0c211c]/90 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#e2c896] backdrop-blur-md">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#d95d39]"></span>Outstation Pilgrimage &amp; Tours
+            </span>
+
+            <div id="outstation-spotlight" class="out-fade-text mt-5 min-h-[168px] sm:min-h-[180px]">
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#e2c896]/40 bg-[#0c211c]/90 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e2c896] backdrop-blur-md">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#d95d39]"></span>
+                <span id="out-badge">Outstation 01 / 04 • Gujarat</span>
+              </div>
+              <h2 id="out-title" class="font-editorial mt-4 text-3xl font-bold leading-tight text-[#fffdf9] drop-shadow-sm sm:text-5xl lg:text-[3.35rem]">Somnath Mahadev Mandir</h2>
+              <p id="out-subtitle" class="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#e6ede9] sm:text-base">Coastal Jyotirlinga pilgrimage with comfortable AC highway travel from Silvassa &amp; Vapi.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+            <button type="button" id="out-book-btn" class="btn-sheen inline-flex items-center gap-2 rounded-2xl bg-[#d95d39] px-6 py-4 text-sm font-extrabold uppercase tracking-wider text-white shadow-[0_18px_38px_-12px_rgba(217,93,57,0.75)] transition hover:bg-[#c54d2b]">
+              <span id="out-book-label">Book Trip to Somnath Mahadev Mandir</span>
+              <span>↗</span>
+            </button>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#e2c896]">One-Way &amp; Round-Trip • 4 to 17 Seater AC</p>
+          </div>
+        </div>
+
+        <div id="outstation-cards" class="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
     <!-- 8. SERVICES — LIVE REPEATING OUTSTATION & SERVICE PHOTO SERIES -->
     <section id="services" class="relative overflow-hidden bg-[#0c211c] py-20 sm:py-24">
       <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -802,6 +851,12 @@
       sparkles: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"/></svg>',
       bus: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>',
     };
+    const OUTSTATION = [
+      { id: 'somnath', idx: '01', name: 'Somnath Mahadev Mandir', state: 'Gujarat', sub: 'Coastal Jyotirlinga pilgrimage with comfortable AC highway travel from Silvassa & Vapi.' },
+      { id: 'sarangpur', idx: '02', name: 'Sarangpur', state: 'Gujarat', sub: 'Peaceful darshan trip to Shree Kashtabhanjan Dev Hanumanji Mandir for families and groups.' },
+      { id: 'ujjain', idx: '03', name: 'Ujjain Mahakaleshwar', state: 'Madhya Pradesh', sub: 'Outstation journey to Mahakaleshwar Jyotirlinga & Mahakal Lok in spacious sedans, MPVs or 17-seater vans.' },
+      { id: 'shirdi', idx: '04', name: 'Shirdi', state: 'Maharashtra', sub: 'Direct outstation ride to Shree Sai Baba Samadhi Mandir with doorstep pickup and return options.' },
+    ];
     const DEST_SERIES = [
       'Somnath Mandir, Gujarat',
       'Salangpur Hanumanji Temple',
@@ -1285,6 +1340,77 @@
         <span class="shrink-0 text-lg font-bold transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${h?'text-[#e2c896]':'text-[#d95d39]'}">↗</span>
       </a>
     `).join('');
+
+    const outSlides = Array.from(document.querySelectorAll('.outstation-bg-slide'));
+    const outSpot = document.getElementById('outstation-spotlight');
+    const outBadge = document.getElementById('out-badge');
+    const outTitle = document.getElementById('out-title');
+    const outSub = document.getElementById('out-subtitle');
+    const outBookBtn = document.getElementById('out-book-btn');
+    const outBookLabel = document.getElementById('out-book-label');
+    const outCards = document.getElementById('outstation-cards');
+    let outIdx = 0;
+    let outTimer = null;
+
+    function bookOutstation(name) {
+      document.getElementById('bk-pickup').value = 'Silvassa / Vapi';
+      document.getElementById('bk-dest').value = name;
+      document.getElementById('bk-notes').value = `Outstation Trip: ${name}`;
+      if (typeof updateSum === 'function') updateSum();
+      const hero = document.getElementById('home');
+      if (hero) hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    window.selectOutstation = function (i) {
+      outIdx = i;
+      renderOutstation();
+      restartOutTimer();
+    };
+    function renderOutstation(animateText = true) {
+      const d = OUTSTATION[outIdx];
+      outSlides.forEach((s, i) => s.classList.toggle('active', i === outIdx));
+      if (animateText && outSpot) {
+        outSpot.classList.add('switching');
+        setTimeout(() => {
+          if (outBadge) outBadge.textContent = `Outstation ${d.idx} / 04 • ${d.state}`;
+          if (outTitle) outTitle.textContent = d.name;
+          if (outSub) outSub.textContent = d.sub;
+          if (outBookLabel) outBookLabel.textContent = `Book Trip to ${d.name}`;
+          outSpot.classList.remove('switching');
+        }, 180);
+      } else {
+        if (outBadge) outBadge.textContent = `Outstation ${d.idx} / 04 • ${d.state}`;
+        if (outTitle) outTitle.textContent = d.name;
+        if (outSub) outSub.textContent = d.sub;
+        if (outBookLabel) outBookLabel.textContent = `Book Trip to ${d.name}`;
+      }
+      if (outCards) {
+        outCards.innerHTML = OUTSTATION.map((item, i) => {
+          const active = i === outIdx;
+          return `
+            <button type="button" onclick="selectOutstation(${i})" class="group relative overflow-hidden rounded-2xl border p-4 text-left backdrop-blur-xl transition-all duration-300 ${active ? 'border-[#e2c896] bg-[#0e2a22]/90 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.8)]' : 'border-white/20 bg-[#0b201b]/80 hover:border-[#e2c896]/60'}">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold text-[#e2c896]">${item.idx}</span>
+                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${active ? 'bg-[#d95d39] text-white' : 'bg-white/10 text-[#dce5e1]'}">${item.state}</span>
+              </div>
+              <p class="font-editorial mt-3 text-lg font-bold leading-snug text-[#fffdf9] sm:text-xl">${item.name}</p>
+              <div class="mt-3.5 h-1 w-full overflow-hidden rounded-full bg-white/15">
+                ${active ? '<div class="out-prog-anim h-full rounded-full bg-gradient-to-r from-[#e2c896] to-[#d95d39]"></div>' : ''}
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+    function restartOutTimer() {
+      if (outTimer) clearInterval(outTimer);
+      outTimer = setInterval(() => {
+        outIdx = (outIdx + 1) % OUTSTATION.length;
+        renderOutstation(true);
+      }, 4200);
+    }
+    if (outBookBtn) outBookBtn.onclick = () => bookOutstation(OUTSTATION[outIdx].name);
+    renderOutstation(false);
+    restartOutTimer();
 
     const srvSlides = Array.from(document.querySelectorAll('.service-bg-slide'));
     const srvLabel = document.getElementById('service-now-showing');
