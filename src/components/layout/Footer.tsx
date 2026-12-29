@@ -52,7 +52,7 @@ export const Footer: React.FC<{ onSelectVehicle: (id: string) => void }> = ({ on
                 <li key={v.id}>
                   <a href="#home" onClick={() => onSelectVehicle(v.id)} className="flex justify-between hover:text-[#e2c896]">
                     <span>{v.name}</span>
-                    <span className="font-mono text-[#b5c7c0]/70">₹{v.ratePerKm}/km</span>
+                    <span className="font-sans font-extrabold tabular-nums text-[#e2c896]">₹{v.ratePerKm}/km</span>
                   </a>
                 </li>
               ))}

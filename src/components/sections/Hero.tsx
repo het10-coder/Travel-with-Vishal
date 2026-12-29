@@ -216,7 +216,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
             >
               <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
                 <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                  <span className="font-mono text-base font-extrabold text-[#d95d39]">₹11/km</span> Onwards
+                  <span className="font-sans text-base font-extrabold tabular-nums tracking-tight text-[#d95d39]">₹11/km</span> Onwards
                 </span>
                 <span className="h-3.5 w-px bg-[#112d26]/20" />
                 <span className="whitespace-nowrap">4–17 Seater AC</span>

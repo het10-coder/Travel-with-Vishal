@@ -113,7 +113,7 @@ export const PricingOverview: React.FC<{
                     </div>
                   </div>
                   <div className="ml-auto flex shrink-0 items-center gap-2.5 sm:gap-3.5">
-                    <span className="font-mono text-xl font-extrabold text-[#0c211c] tabular-nums sm:text-2xl">
+                    <span className="font-sans text-xl font-extrabold tabular-nums tracking-tight text-[#0c211c] sm:text-2xl">
                       ₹{v.ratePerKm}/km
                     </span>
                     <a
@@ -151,7 +151,7 @@ export const PricingOverview: React.FC<{
                     {item.vehicleLabel}
                   </span>
                   <div className="flex shrink-0 items-center gap-3">
-                    <span className="font-mono text-2xl font-extrabold text-[#c84b28] tabular-nums sm:text-[1.7rem]">
+                    <span className="font-sans text-2xl font-extrabold tabular-nums tracking-tight text-[#c84b28] sm:text-[1.75rem]">
                       {formatINR(item.price)}
                     </span>
                     <a

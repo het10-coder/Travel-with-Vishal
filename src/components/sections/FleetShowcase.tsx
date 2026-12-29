@@ -317,7 +317,7 @@ export const FleetShowcase: React.FC<{
                 </span>
                 {vehicle.name}
               </p>
-              <span className="font-mono shrink-0 text-xs font-extrabold text-[#e2c896] lg:text-[13px]">
+              <span className="font-sans shrink-0 text-xs font-extrabold tabular-nums tracking-tight text-[#e2c896] lg:text-[14px]">
                 ₹{vehicle.ratePerKm}/km
               </span>
             </div>
@@ -489,7 +489,7 @@ export const FleetShowcase: React.FC<{
                     <h3 className="whitespace-nowrap font-editorial text-xl font-bold text-[#fffdf9] lg:text-[1.42rem]">
                       {spotlightVehicle.name}
                     </h3>
-                    <span className="font-mono text-base font-extrabold text-[#e2c896] lg:text-lg">
+                    <span className="font-sans text-base font-extrabold tabular-nums tracking-tight text-[#e2c896] lg:text-xl">
                       ₹{spotlightVehicle.ratePerKm}/km
                     </span>
                   </div>
@@ -561,9 +561,9 @@ export const FleetShowcase: React.FC<{
                     Popular
                   </span>
                 )}
-                <span className="font-mono absolute bottom-3 right-3 rounded-xl border border-[#e2c896]/50 bg-[#081a15]/90 px-3 py-1 text-sm font-extrabold text-[#fffdf9]">
+                <span className="font-sans absolute bottom-3 right-3 rounded-xl border border-[#e2c896]/50 bg-[#081a15]/95 px-3 py-1 text-base font-extrabold tabular-nums tracking-tight text-[#fffdf9]">
                   ₹{v.ratePerKm}
-                  <span className="ml-0.5 text-[11px] font-bold text-[#e2c896]">/km</span>
+                  <span className="ml-0.5 text-xs font-extrabold text-[#e2c896]">/km</span>
                 </span>
               </div>
               <div className="p-5">

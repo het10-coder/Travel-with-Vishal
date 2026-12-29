@@ -69,7 +69,7 @@ export const AirportTransfers: React.FC<{
                 >
                   <span className="text-sm font-extrabold text-[#0c211c]">{f.vehicleLabel}</span>
                   <div className="ml-auto flex items-center gap-3">
-                    <span className="font-mono text-base font-extrabold text-[#0c211c] tabular-nums">
+                    <span className="font-sans text-lg font-extrabold tabular-nums tracking-tight text-[#0c211c] sm:text-xl">
                       {formatINR(f.price)}
                     </span>
                     <a
