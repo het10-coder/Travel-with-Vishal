@@ -9,7 +9,7 @@ export const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
     const reduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = window.setTimeout(() => setVisible(false), reduced ? 240 : 1050);
+    const t = window.setTimeout(() => setVisible(false), reduced ? 120 : 280);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -19,7 +19,7 @@ export const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
         <motion.div
           key="twv-preloader-editorial"
           initial={{ y: 0 }}
-          exit={{ y: '-100%', transition: { duration: 0.65, ease: EASE_PREMIUM } }}
+          exit={{ y: '-100%', transition: { duration: 0.42, ease: EASE_PREMIUM } }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#f4f1ea] px-6"
         >
           <div className="bg-linen-dots pointer-events-none absolute inset-0 opacity-60" />
@@ -36,13 +36,13 @@ export const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
               <motion.div
                 initial={{ width: '0%' }}
                 animate={{ width: '100%' }}
-                transition={{ duration: 0.88, ease: EASE_PREMIUM }}
+                transition={{ duration: 0.36, ease: EASE_PREMIUM }}
                 className="absolute bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#112d26] via-[#c29b57] to-[#d95d39]"
               />
               <motion.svg
                 initial={{ x: -24 }}
                 animate={{ x: 196 }}
-                transition={{ duration: 0.88, ease: EASE_PREMIUM }}
+                transition={{ duration: 0.36, ease: EASE_PREMIUM }}
                 viewBox="0 0 46 22"
                 className="absolute bottom-1 h-4 w-9"
                 fill="none"

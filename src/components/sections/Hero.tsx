@@ -168,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#f4f1ea] pt-24 pb-12 sm:pt-28 lg:pt-30 lg:pb-16"
+      className="relative overflow-hidden bg-[#f4f1ea] pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16"
     >
       {/* REAL LIVE-MOTION MUMBAI HIGHWAY BACKGROUND */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -176,6 +176,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
           src="/images/mumbai-highway.jpg"
           alt="Real sunlit Mumbai Bandra-Worli Sea Link highway with cars moving across the lanes"
           fetchPriority="high"
+          decoding="async"
           className="anim-highway-live h-full w-full object-cover object-center"
         />
         {/* Warm editorial gradient scrim preserving real highway cars & Sea Link visibility while ensuring bold text contrast */}

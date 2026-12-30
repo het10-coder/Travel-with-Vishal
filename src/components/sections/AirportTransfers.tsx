@@ -18,6 +18,7 @@ export const AirportTransfers: React.FC<{
         src="/images/mumbai-airport.jpg"
         alt="Chhatrapati Shivaji Maharaj International Airport Mumbai Terminal 2 glowing canopy with live traffic"
         loading="lazy"
+        decoding="async"
         className="anim-highway-live h-full w-full object-cover object-center"
       />
       {/* Balanced warm-dusk emerald gradient preserving real T2 canopy architecture */}

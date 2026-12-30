@@ -43,7 +43,9 @@ export const ServicesSection: React.FC<{ onSelectService: (title: string) => voi
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % DESTINATION_SERIES.length);
+      if (!document.hidden) {
+        setActiveIdx((prev) => (prev + 1) % DESTINATION_SERIES.length);
+      }
     }, 3600);
     return () => window.clearInterval(id);
   }, []);
@@ -62,6 +64,8 @@ export const ServicesSection: React.FC<{ onSelectService: (title: string) => voi
             key={current.id}
             src={current.image}
             alt={current.label}
+            loading="lazy"
+            decoding="async"
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1.12 }}
             exit={{ opacity: 0 }}

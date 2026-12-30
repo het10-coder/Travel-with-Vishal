@@ -11,7 +11,9 @@ export const PricingOverview: React.FC<{
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % FLEET_VEHICLES.length);
+      if (!document.hidden) {
+        setActiveIdx((prev) => (prev + 1) % FLEET_VEHICLES.length);
+      }
     }, 3400);
     return () => window.clearInterval(id);
   }, []);
@@ -30,6 +32,8 @@ export const PricingOverview: React.FC<{
             key={activeVehicle.id}
             src={activeVehicle.image}
             alt=""
+            loading="lazy"
+            decoding="async"
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1.12 }}
             exit={{ opacity: 0 }}
@@ -100,6 +104,7 @@ export const PricingOverview: React.FC<{
                       src={v.image}
                       alt={v.name}
                       loading="lazy"
+                      decoding="async"
                       style={{ objectPosition: v.thumbPosition ?? '50% 56%' }}
                       className="h-12 w-20 shrink-0 rounded-xl border border-[#112d26]/15 bg-[#0c211c] object-cover shadow-sm sm:h-14 sm:w-24"
                     />
@@ -145,7 +150,7 @@ export const PricingOverview: React.FC<{
               {LOCAL_DUTY_PACKAGE.fares.map((item) => (
                 <div
                   key={item.vehicleLabel}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#112d26]/12 bg-[#f4f1ea] px-5 py-4.5 transition hover:border-[#d95d39]"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#112d26]/12 bg-[#f4f1ea] px-5 py-4 transition hover:border-[#d95d39]"
                 >
                   <span className="text-base font-extrabold text-[#0c211c] sm:text-lg">
                     {item.vehicleLabel}

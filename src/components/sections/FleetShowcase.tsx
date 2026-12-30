@@ -269,6 +269,7 @@ export const FleetShowcase: React.FC<{
                 src={vehicle.image}
                 alt={vehicle.alt}
                 loading="lazy"
+                decoding="async"
                 style={{ objectPosition: vehicle.imagePosition ?? '50% 56%' }}
                 className={`h-full w-full object-cover transition-transform duration-700 ${
                   isSpot ? 'scale-105' : 'group-hover:scale-105'
@@ -550,6 +551,7 @@ export const FleetShowcase: React.FC<{
                   src={v.image}
                   alt={v.alt}
                   loading="lazy"
+                  decoding="async"
                   style={{ objectPosition: v.imagePosition ?? '50% 56%' }}
                   className="h-full w-full object-cover"
                 />

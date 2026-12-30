@@ -68,7 +68,9 @@ export const OutstationSection: React.FC<{
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % OUTSTATION_DESTINATIONS.length);
+      if (!document.hidden) {
+        setActiveIdx((prev) => (prev + 1) % OUTSTATION_DESTINATIONS.length);
+      }
     }, 4200);
     return () => window.clearInterval(id);
   }, [activeIdx]);
@@ -93,6 +95,8 @@ export const OutstationSection: React.FC<{
             key={current.id}
             src={current.image}
             alt={current.name}
+            loading="lazy"
+            decoding="async"
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1.12 }}
             exit={{ opacity: 0 }}

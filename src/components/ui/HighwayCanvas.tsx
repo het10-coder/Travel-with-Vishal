@@ -52,6 +52,9 @@ export const HighwayCanvas: React.FC<HighwayCanvasProps> = ({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let rafId = 0;
+    let isRunning = false;
+    let inView = true;
+    let isPageVisible = !document.hidden;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -61,8 +64,12 @@ export const HighwayCanvas: React.FC<HighwayCanvasProps> = ({
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width === 0 || rect.height === 0) {
+        width = 0;
+        height = 0;
+        return;
+      }
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
@@ -70,9 +77,46 @@ export const HighwayCanvas: React.FC<HighwayCanvasProps> = ({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
+    let drawFrameFn: FrameRequestCallback | null = null;
+    const canRun = () => Boolean(drawFrameFn) && isPageVisible && inView && width > 0 && height > 0;
+
+    const ensureLoop = () => {
+      if (!isRunning && canRun() && drawFrameFn) {
+        isRunning = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(drawFrameFn);
+      }
+    };
+
+    const stopLoop = () => {
+      if (isRunning) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        isRunning = false;
+      }
+    };
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (canRun()) ensureLoop();
+      else stopLoop();
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (canRun()) ensureLoop();
+        else stopLoop();
+      },
+      { rootMargin: '120px 0px' }
+    );
+
+    const onVisibility = () => {
+      isPageVisible = !document.hidden;
+      if (canRun()) ensureLoop();
+      else stopLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     // Project normalized depth z in (0.04..1.4) using perspective curve
     const project = (zNorm: number) => {
@@ -313,13 +357,13 @@ export const HighwayCanvas: React.FC<HighwayCanvasProps> = ({
     };
 
     const drawFrame = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      if (width === 0 || height === 0) {
-        rafId = requestAnimationFrame(drawFrame);
+      if (!canRun()) {
+        isRunning = false;
+        rafId = 0;
         return;
       }
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
 
       const boost = speedBoostRef ? speedBoostRef.current : 0;
       const moveScale = prefersReduced ? 0 : 1 + boost * 1.65;
@@ -565,14 +609,25 @@ export const HighwayCanvas: React.FC<HighwayCanvasProps> = ({
       ctx.fillStyle = sideVig;
       ctx.fillRect(0, 0, width, height);
 
-      rafId = requestAnimationFrame(drawFrame);
+      if (canRun() && drawFrameFn) {
+        rafId = requestAnimationFrame(drawFrameFn);
+      } else {
+        isRunning = false;
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(drawFrame);
+    drawFrameFn = drawFrame;
+    resize();
+    ro.observe(canvas);
+    io.observe(canvas);
+    ensureLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io.disconnect();
       ro.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [compact, speedBoostRef]);
 

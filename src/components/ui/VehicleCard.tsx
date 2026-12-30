@@ -82,6 +82,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, onBook
             src={vehicle.image}
             alt={vehicle.alt}
             loading="lazy"
+            decoding="async"
             style={{ objectPosition: vehicle.imagePosition ?? '50% 50%' }}
             className={`relative z-[2] h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 ${
               isPoster ? 'object-contain p-1' : 'object-cover'

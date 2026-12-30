@@ -7,7 +7,7 @@ import { EASE_PREMIUM, SectionEyebrow, SectionReveal, TextReveal } from '../moti
 export const FaqSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
   return (
-    <section id="faq" className="bg-[#ebe5d8] py-18 sm:py-22">
+    <section id="faq" className="bg-[#ebe5d8] py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <SectionReveal><SectionEyebrow>FAQ</SectionEyebrow></SectionReveal>
