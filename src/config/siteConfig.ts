@@ -121,7 +121,7 @@ export const SITE_CONFIG = {
   whatsappDisplay: '+91 99242 90217',
   phoneDisplay: '+91 90166 01504',
   callNumbers: ['+91 90166 01504'],
-  emailDisplay: 'Email address to be updated',
+  emailDisplay: 'travelwithvishal62@gmail.com',
   officeLocationDisplay: 'Silvassa & Vapi Service Region (Address to be updated)',
   serviceCorridors: ['Silvassa', 'Vapi', 'Mumbai Airport', 'Surat Airport'],
   availabilityNote: 'Advance & scheduled bookings via WhatsApp',
@@ -151,7 +151,7 @@ export const FLEET_VEHICLES: Vehicle[] = [
     imageFit: 'cover',
     imagePosition: '50% 62%',
     thumbPosition: '50% 62%',
-    alt: 'Pearl white Maruti Suzuki Swift Dzire 4 seater AC sedan available with Travel with Vishal',
+    alt: 'White Maruti Suzuki Swift Dzire 4 seater AC cab service in Vapi and Silvassa for airport transfers',
     tagline: 'Efficient, smooth, and ideal for solo flyers, couples, and quick city or airport transfers.',
     bestFor: ['Airport Transfers', 'City Rides', 'Business Travel'],
     luggageHint: 'Compact trunk space',
@@ -171,7 +171,7 @@ export const FLEET_VEHICLES: Vehicle[] = [
     imageFit: 'cover',
     imagePosition: '50% 56%',
     thumbPosition: '50% 56%',
-    alt: 'White Hyundai Aura 4 seater AC sedan available with Travel with Vishal',
+    alt: 'White Hyundai Aura 4 seater AC taxi service in Vapi and Silvassa for Mumbai and Surat Airport drops',
     tagline: 'Refined cabin comfort with crisp styling for relaxed highway runs and airport pickups.',
     bestFor: ['Airport Drops', 'Outstation Trips', 'Corporate Rides'],
     luggageHint: 'Standard sedan boot',
@@ -191,7 +191,7 @@ export const FLEET_VEHICLES: Vehicle[] = [
     imageFit: 'cover',
     imagePosition: '50% 56%',
     thumbPosition: '50% 56%',
-    alt: 'White Ertiga 6 seater AC MPV family car available with Travel with Vishal',
+    alt: 'White Ertiga 6 seater AC family cab in Vapi and Silvassa for airport pickup and outstation trips',
     tagline: 'Spacious three-row seating engineered for effortless family vacations and airport luggage.',
     bestFor: ['Family Trips', 'Airport Group Transfers', 'Weekend Getaways'],
     luggageHint: 'Flexible rear-fold space',
@@ -212,7 +212,7 @@ export const FLEET_VEHICLES: Vehicle[] = [
     imageFit: 'cover',
     imagePosition: '50% 55%',
     thumbPosition: '50% 55%',
-    alt: 'White Innova Crysta 6 seater AC executive MPV with Travel with Vishal',
+    alt: 'White Innova Crysta 6 seater AC cab in Vapi and Silvassa for executive airport and outstation rides',
     tagline: 'Signature long-distance highway poise with generous legroom for executive and family travel.',
     bestFor: ['Executive Travel', 'VIP Airport Transfers', 'Long Outstation'],
     luggageHint: 'Generous MPV luggage bay',
@@ -233,7 +233,7 @@ export const FLEET_VEHICLES: Vehicle[] = [
     imageFit: 'cover',
     imagePosition: '50% 55%',
     thumbPosition: '50% 55%',
-    alt: 'White Urbania 17 seater AC luxury executive van with Travel with Vishal',
+    alt: 'White Force Urbania 17 seater AC luxury van for group and corporate travel from Vapi and Silvassa',
     tagline: 'Next-generation panoramic touring van blending modern aerodynamics with refined group luxury.',
     bestFor: ['Luxury Group Travel', 'Destination Events', 'Executive Delegations'],
     luggageHint: 'Spacious rear cargo area',
@@ -254,7 +254,7 @@ export const FLEET_VEHICLES: Vehicle[] = [
     imageFit: 'cover',
     imagePosition: '50% 58%',
     thumbPosition: '50% 58%',
-    alt: 'White Tempo Traveller 17 seater AC luxury group travel van with Travel with Vishal',
+    alt: 'White 17 seater AC Tempo Traveller for family tours, weddings, and group trips from Vapi and Silvassa',
     tagline: 'Built to keep entire wedding parties, teams, and extended families travelling together in AC comfort.',
     bestFor: ['Group Tours', 'Weddings & Events', 'Corporate Outings'],
     luggageHint: 'Dedicated group luggage space',
@@ -401,7 +401,7 @@ export const WHY_CHOOSE_US: WhyChooseItem[] = [
     id: 'experienced-drivers',
     title: 'Experienced Drivers',
     description:
-      'Courteous drivers familiar with Silvassa, Vapi, outstation highways, and both Mumbai and Surat Airport terminals.',
+      'Courteous drivers familiar with Vapi, Gujarat, Silvassa, Dadra and Nagar Haveli, outstation highways, and both Mumbai and Surat Airport terminals.',
     icon: 'shield',
   },
   {
@@ -505,7 +505,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-airport-inclusions',
     question: 'Are toll, driver, and parking charges included in fixed airport fares?',
     answer:
-      'Airport drop fares for Mumbai Airport and Surat Airport (from Silvassa / Vapi) include toll and driver charges. For airport pickups, parking charges are extra and payable separately.',
+      'Airport drop fares for Vapi and Silvassa to Mumbai Airport or Surat Airport include toll and driver charges. For Mumbai Airport and Surat Airport pickups, parking charges are extra and payable separately.',
   },
   {
     id: 'faq-vehicles',
@@ -527,9 +527,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-confirmation',
-    question: 'Is my booking automatically confirmed when I submit the form?',
+    question: 'Do you also offer Mumbai Airport cab to Surat and custom outstation trips?',
     answer:
-      'No. We never show fake instant confirmations. Submitting the form prepares your exact trip details for WhatsApp so you can confirm availability, final fare, and pickup coordination directly with Travel with Vishal.',
+      'Yes. Along with fixed fares between Vapi / Silvassa and both Mumbai Airport and Surat Airport, you can enquire for Mumbai Airport cab to Surat, Somnath, Sarangpur, Ujjain, Shirdi, and other outstation routes. Submitting the booking form opens WhatsApp so availability and final fare are confirmed directly.',
   },
 ];
 

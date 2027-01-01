@@ -21,7 +21,7 @@ export const WhyChooseUs: React.FC = () => (
         <TextReveal text="Why Travel with Vishal?" className="font-editorial mt-4 text-3xl font-bold text-[#0c211c] sm:text-4xl lg:text-5xl" />
         <SectionReveal delay={0.08}>
           <p className="mt-3 text-sm font-medium leading-relaxed text-[#3f554e] sm:text-base">
-            Every trip is planned around your comfort, safety, and schedule—with clear rates before you ride.
+            Dependable cab services in Vapi and Silvassa planned around your comfort, safety, and schedule—with clear rates before you ride.
           </p>
         </SectionReveal>
       </div>

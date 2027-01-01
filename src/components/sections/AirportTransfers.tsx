@@ -16,7 +16,7 @@ export const AirportTransfers: React.FC<{
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <img
         src="/images/mumbai-airport.jpg"
-        alt="Chhatrapati Shivaji Maharaj International Airport Mumbai Terminal 2 glowing canopy with live traffic"
+        alt="Mumbai Airport Terminal 2 exterior canopy for Vapi and Silvassa airport pickup and drop taxi service"
         loading="lazy"
         decoding="async"
         className="anim-highway-live h-full w-full object-cover object-center"
@@ -32,14 +32,14 @@ export const AirportTransfers: React.FC<{
     <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
         <SectionReveal>
-          <SectionEyebrow light>Live Mumbai Airport Transfers</SectionEyebrow>
+          <SectionEyebrow light>Airport Cab Service • Vapi &amp; Silvassa</SectionEyebrow>
         </SectionReveal>
         <TextReveal
-          text="Mumbai Airport & Surat Airport."
+          text="Mumbai Airport & Surat Airport Transfers."
           className="font-editorial mt-4 text-3xl font-bold text-[#fffdf9] drop-shadow-sm sm:text-4xl lg:text-5xl"
         />
         <p className="mt-3 text-sm font-semibold text-[#e8efe9] sm:text-base">
-          Same fixed fare both ways — <strong>Pickup &amp; Drop</strong> between <strong>Silvassa / Vapi</strong> and both airports.
+          Same fixed fare both ways for <strong>Vapi &amp; Silvassa to Mumbai Airport</strong> and <strong>Surat Airport</strong> pickup and drop cabs. Onward <strong>Mumbai Airport cab to Surat</strong> and outstation rides are available on enquiry.
         </p>
       </div>
 

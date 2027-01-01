@@ -16,7 +16,7 @@ export const AboutStats: React.FC = () => (
         />
         <SectionReveal delay={0.08}>
           <p className="mx-auto mt-3.5 max-w-2xl text-sm font-medium leading-relaxed text-[#3f554e] sm:text-base">
-            Well-maintained AC vehicles, experienced drivers, and clear fixed rates serving Silvassa, Vapi, Mumbai Airport, and Surat Airport.
+            Travel with Vishal provides dependable AC cab and taxi services in Vapi, Gujarat and Silvassa, Dadra and Nagar Haveli. Book clean sedans, family MPVs, and 17-seater vans for Mumbai Airport pickup and drop, Surat Airport transfers, local city rides, and comfortable outstation journeys.
           </p>
         </SectionReveal>
       </div>

@@ -72,7 +72,12 @@ export const Footer: React.FC<{ onSelectVehicle: (id: string) => void }> = ({ on
                 Call: {SITE_CONFIG.phoneDisplay}
               </a>
             </p>
-            <p className="flex items-center gap-2"><Mail className="h-4 w-4 shrink-0 text-[#e2c896]" /> {SITE_CONFIG.emailDisplay}</p>
+            <p className="flex items-center gap-2">
+              <Mail className="h-4 w-4 shrink-0 text-[#e2c896]" />
+              <a href={`mailto:${SITE_CONFIG.emailDisplay}`} className="break-all hover:text-[#e2c896]">
+                {SITE_CONFIG.emailDisplay}
+              </a>
+            </p>
             <p className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-[#e2c896]" /> {SITE_CONFIG.officeLocationDisplay}</p>
           </div>
         </div>

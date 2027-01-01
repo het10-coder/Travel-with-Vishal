@@ -174,7 +174,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <img
           src="/images/mumbai-highway.jpg"
-          alt="Real sunlit Mumbai Bandra-Worli Sea Link highway with cars moving across the lanes"
+          alt="Mumbai highway connecting Vapi and Silvassa to Mumbai Airport — Travel with Vishal AC cab service"
           fetchPriority="high"
           decoding="async"
           className="anim-highway-live h-full w-full object-cover object-center"
@@ -229,7 +229,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, preset, onShowPreview }) => {
               transition={{ duration: 0.6, delay: 0.3, ease: EASE_PREMIUM }}
               className="mt-4 max-w-md text-[15px] font-semibold leading-relaxed text-[#183830]"
             >
-              Comfortable <strong>AC cabs</strong>, fixed <strong>Mumbai &amp; Surat Airport</strong> transfers, and <strong>17-seater group vans</strong>—booked easily on <strong>WhatsApp</strong>.
+              AC cab &amp; taxi service in <strong>Vapi &amp; Silvassa</strong> with fixed-fare <strong>Mumbai &amp; Surat Airport</strong> pickup and drop, plus outstation rides—booked on <strong>WhatsApp</strong>.
             </motion.p>
 
             {/* Clean 2-Row Quick Metrics & Direct Call Card */}
